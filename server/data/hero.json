@@ -1,0 +1,25 @@
+{
+  "eyebrow": "AI & Software Engineer",
+  "lines": [
+    "Turning Ideas into",
+    "real products",
+    "with clean code",
+    "and AI"
+  ],
+  "subtext": "Hello, I'm Ilham — an AI & Software Engineer crafting intelligent systems, \nrobust products, and scalable digital experiences.",
+  "rating": "200+ projects shipped",
+  "ratingCount": 5,
+  "cta": {
+    "primary": "Let's Talk",
+    "secondary": "View Work"
+  },
+  "status": {
+    "left": "",
+    "center": "",
+    "right": ""
+  },
+  "images": {
+    "base": "/images/base.png",
+    "reveal": "/images/reveal.png"
+  }
+}

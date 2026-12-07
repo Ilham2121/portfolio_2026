@@ -1,0 +1,300 @@
+{
+  "meta": {
+    "eyebrow": "Capabilities & Tools",
+    "heading": "Technologies I build with"
+  },
+  "row1": [
+    {
+      "name": "Python",
+      "category": "Language",
+      "highlight": true,
+      "id": "r1-0"
+    },
+    {
+      "name": "PyTorch",
+      "category": "AI / ML",
+      "highlight": true,
+      "id": "r1-1"
+    },
+    {
+      "name": "TensorFlow",
+      "category": "ML Framework",
+      "id": "r1-2"
+    },
+    {
+      "name": "LangChain",
+      "category": "LLM Framework",
+      "highlight": true,
+      "id": "r1-3"
+    },
+    {
+      "name": "FastAPI",
+      "category": "Backend Framework",
+      "id": "r1-4"
+    },
+    {
+      "name": "React",
+      "category": "Frontend",
+      "highlight": true,
+      "id": "r1-5"
+    },
+    {
+      "name": "TypeScript",
+      "category": "Language",
+      "id": "r1-6"
+    },
+    {
+      "name": "Next.js",
+      "category": "Full-Stack",
+      "id": "r1-7"
+    },
+    {
+      "name": "Hugging Face",
+      "category": "Model Hub",
+      "highlight": true,
+      "id": "r1-8"
+    },
+    {
+      "name": "Java Script",
+      "category": "Language",
+      "highlight": true,
+      "id": "row1-1790836054022"
+    },
+    {
+      "name": "PHP",
+      "category": "Language",
+      "highlight": false,
+      "id": "row1-1790836065982"
+    },
+    {
+      "name": "Tailwind CSS",
+      "category": "Styling",
+      "highlight": false,
+      "id": "row1-1790836154014"
+    },
+    {
+      "name": "SQL",
+      "category": "Language",
+      "highlight": true,
+      "id": "row1-1790838957310"
+    },
+    {
+      "name": "HTML",
+      "category": "Markup Language",
+      "highlight": true,
+      "id": "row1-1790838981253"
+    },
+    {
+      "name": "CSS",
+      "category": "Styling",
+      "highlight": false,
+      "id": "row1-1790839001061"
+    },
+    {
+      "name": "Deep Learning",
+      "category": "AI / ML",
+      "highlight": false,
+      "id": "row1-1790839100109"
+    },
+    {
+      "name": "Laravel",
+      "category": "Backend Framework",
+      "highlight": false,
+      "id": "row1-1790839174437"
+    },
+    {
+      "name": "Flask",
+      "category": "Backend Framework",
+      "highlight": false,
+      "id": "row1-1790839249701"
+    },
+    {
+      "name": "REST API",
+      "category": "Web Development",
+      "highlight": false,
+      "id": "row1-1790839295508"
+    }
+  ],
+  "row2": [
+    {
+      "name": "Docker",
+      "category": "DevOps / Containers",
+      "highlight": true,
+      "id": "r2-0"
+    },
+    {
+      "name": "PostgreSQL",
+      "category": "Database",
+      "highlight": true,
+      "id": "r2-2"
+    },
+    {
+      "name": "Redis",
+      "category": "Caching / Queue",
+      "id": "r2-3"
+    },
+    {
+      "name": "Google Cloud",
+      "category": "Cloud Platform",
+      "id": "r2-5"
+    },
+    {
+      "name": "Node.js",
+      "category": "Runtime",
+      "id": "r2-6"
+    },
+    {
+      "name": "GraphQL",
+      "category": "API Protocol",
+      "id": "r2-7"
+    },
+    {
+      "name": "Git & GitHub",
+      "category": "Version Control",
+      "id": "r2-8",
+      "highlight": true
+    },
+    {
+      "name": "Open AI API",
+      "category": "LLM API",
+      "highlight": false,
+      "id": "row2-1790836119022"
+    },
+    {
+      "name": "Gemini API",
+      "category": "LLM API",
+      "highlight": false,
+      "id": "row2-1790836129958"
+    },
+    {
+      "name": "Hermes Agent",
+      "category": "Agentic Tools",
+      "highlight": true,
+      "id": "row2-1790836181638"
+    },
+    {
+      "name": "Codex",
+      "category": "Agentic Coding",
+      "highlight": true,
+      "id": "row2-1790836215270"
+    },
+    {
+      "name": "Claude Code",
+      "category": "Agentic Coding",
+      "highlight": false,
+      "id": "row2-1790836230621"
+    },
+    {
+      "name": "OpenCode",
+      "category": "Agentic Coding",
+      "highlight": true,
+      "id": "row2-1790836247366"
+    },
+    {
+      "name": "MySQL",
+      "category": "Database",
+      "highlight": true,
+      "id": "row2-1790839335988"
+    },
+    {
+      "name": "NoSQL",
+      "category": "Database",
+      "highlight": false,
+      "id": "row2-1790839350244"
+    },
+    {
+      "name": "Vercel",
+      "category": "Deployment",
+      "highlight": true,
+      "id": "row2-1790839378637"
+    },
+    {
+      "name": "Streamlit",
+      "category": "Data / App Dashboard",
+      "highlight": false,
+      "id": "row2-1790839405549"
+    },
+    {
+      "name": "Power BI",
+      "category": "BI / Dashboard",
+      "highlight": false,
+      "id": "row2-1790839431445"
+    },
+    {
+      "name": "Antigravity",
+      "category": "Agentic Coding",
+      "highlight": true,
+      "id": "row2-1790839452133"
+    }
+  ],
+  "categories": [
+    {
+      "title": "AI & Machine Learning",
+      "description": "Architecting intelligent pipelines, fine-tuning neural architectures, and deploying high-throughput inference endpoints.",
+      "skills": [
+        "PyTorch",
+        "TensorFlow",
+        "LLMs & RAG",
+        "LangChain",
+        "Computer Vision",
+        "NLP",
+        "Model Quantization",
+        "FastAPI",
+        "Python",
+        "Keras",
+        "Scikit Learn"
+      ],
+      "id": "cat-0"
+    },
+    {
+      "title": "Full-Stack Software Engineering",
+      "description": "Building resilient web ecosystems with sub-second response times, clean modular architectures, and tactile user interfaces.",
+      "skills": [
+        "React",
+        "TypeScript",
+        "Next.js",
+        "Node.js",
+        "State Management",
+        "REST / GraphQL",
+        "Laravel",
+        "PHP",
+        "Flask",
+        "REST API",
+        "FlaskAPI",
+        "JavaScript"
+      ],
+      "id": "cat-1"
+    },
+    {
+      "title": "Cloud & Infrastructure",
+      "description": "Designing distributed cloud systems, containerization, and continuous delivery pipelines built for enterprise reliability.",
+      "skills": [
+        "Docker",
+        "GCP",
+        "PostgreSQL",
+        "Redis",
+        "CI/CD Pipelines",
+        "Linux Systems"
+      ],
+      "id": "cat-2"
+    },
+    {
+      "title": "Data & Analytics",
+      "description": "Engineering scalable data pipelines, modeling complex analytical structures, and translating raw data into high-impact business intelligence",
+      "skills": [
+        "Python",
+        "Pandas",
+        "NumPy",
+        "SQL",
+        "Seaborn",
+        "Matplotlib",
+        "EDA",
+        "Feature engineering",
+        "Streamlit",
+        "Power BI",
+        "Ms.Excel"
+      ],
+      "id": "categories-1790839927204"
+    }
+  ]
+}

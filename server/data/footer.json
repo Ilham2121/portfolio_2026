@@ -1,0 +1,67 @@
+{
+  "cta": "Have a project in mind? Let's get to work.",
+  "tagline": "An AI engineer and software developer crafting intelligent systems, robust products, and the code that powers them.",
+  "columns": {
+    "navigation": [
+      {
+        "label": "About",
+        "href": "#about"
+      },
+      {
+        "label": "Tech Stack",
+        "href": "#tech-stack"
+      },
+      {
+        "label": "Experience",
+        "href": "#experience"
+      },
+      {
+        "label": "Projects",
+        "href": "#works"
+      },
+      {
+        "label": "Certifications",
+        "href": "#certifications"
+      },
+      {
+        "label": "Writing",
+        "href": "#writing"
+      }
+    ],
+    "expertise": [
+      {
+        "label": "AI & Machine Learning",
+        "href": "#tech-stack"
+      },
+      {
+        "label": "Full-Stack Software",
+        "href": "#tech-stack"
+      },
+      {
+        "label": "Cloud Infrastructure",
+        "href": "#tech-stack"
+      },
+      {
+        "label": "LLMs & Agentic Systems",
+        "href": "#tech-stack"
+      }
+    ],
+    "social": [
+      {
+        "label": "GitHub",
+        "href": "#"
+      },
+      {
+        "label": "LinkedIn",
+        "href": "#"
+      },
+      {
+        "label": "Email",
+        "href": "#"
+      },
+      {
+        "label": "Instagram"
+      }
+    ]
+  }
+}
