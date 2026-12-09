@@ -1,6 +1,7 @@
 {
-  "cta": "Have a project in mind? Let's get to work.",
-  "tagline": "An AI engineer and software developer crafting intelligent systems, robust products, and the code that powers them.",
+  "cta": "Open to roles in\nAI, Data & Dev.\nLet's connect.",
+  "tagline": "Informatics Engineering graduate building end-to-end across AI, data analytics, and full-stack software.",
+  "contactEmail": "ilhamalyabdillah@gmail.com",
   "columns": {
     "navigation": [
       {
@@ -8,7 +9,7 @@
         "href": "#about"
       },
       {
-        "label": "Tech Stack",
+        "label": "Skills",
         "href": "#tech-stack"
       },
       {
@@ -24,6 +25,10 @@
         "href": "#certifications"
       },
       {
+        "label": "Activities",
+        "href": "#activities"
+      },
+      {
         "label": "Writing",
         "href": "#writing"
       }
@@ -34,33 +39,30 @@
         "href": "#tech-stack"
       },
       {
+        "label": "Data & Analytics",
+        "href": "#tech-stack"
+      },
+      {
         "label": "Full-Stack Software",
         "href": "#tech-stack"
       },
       {
-        "label": "Cloud Infrastructure",
-        "href": "#tech-stack"
-      },
-      {
-        "label": "LLMs & Agentic Systems",
+        "label": "Cloud & Deployment",
         "href": "#tech-stack"
       }
     ],
     "social": [
       {
-        "label": "GitHub",
-        "href": "#"
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/ilham-aly-abdillah"
       },
       {
-        "label": "LinkedIn",
-        "href": "#"
+        "label": "GitHub",
+        "href": "https://github.com/Ilham2121"
       },
       {
         "label": "Email",
-        "href": "#"
-      },
-      {
-        "label": "Instagram"
+        "href": "mailto:ilhamalyabdillah@gmail.com"
       }
     ]
   }

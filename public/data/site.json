@@ -1,0 +1,923 @@
+{
+  "hero": {
+    "eyebrow": "AI, Data & Software Engineer",
+    "lines": [
+      "Turning data and",
+      "AI models into",
+      "shipped software",
+      "products."
+    ],
+    "subtext": "I'm Ilham, a Cum Laude Informatics graduate building end-to-end across machine learning, data analytics, and full-stack web apps.",
+    "availability": "Open to AI, Data & Software roles · ",
+    "cta": {
+      "primary": "Get in Touch",
+      "secondary": "View Projects"
+    },
+    "status": {
+      "left": "",
+      "center": "",
+      "right": ""
+    },
+    "images": {
+      "base": "/images/base.webp",
+      "reveal": "/images/reveal.webp"
+    }
+  },
+  "about": {
+    "eyebrow": "About Me",
+    "text": "Based in Bandung, I work across machine learning, data analytics, and full-stack software engineering bridging the gap between analytical models and working web applications.\n\nWhether I'm training computer vision classifiers on self-annotated datasets, modeling 5,000+ court rulings in Neo4j, uncovering behavioral patterns in 100K+ rows of user data, or shipping Laravel and Next.js apps, I focus on building systems that are structured, reliable, and genuinely useful.\n\nI learn fastest by shipping real work—through internships, Bangkit Academy's Machine Learning track, and continuous iteration. I'm currently open to full-time opportunities in AI/ML, Data, or Software Engineering where I can contribute from day one and grow alongside strong teams."
+  },
+  "stats": {
+    "items": [
+      {
+        "id": "stat-gpa",
+        "value": "3.78",
+        "suffix": "/4.0",
+        "label": "Cum Laude GPA"
+      },
+      {
+        "id": "stat-exp",
+        "value": "3",
+        "suffix": "+",
+        "label": "Years Academic & Project Experience"
+      },
+      {
+        "id": "stat-english",
+        "value": "B1",
+        "suffix": "",
+        "label": "English Proficiency"
+      },
+      {
+        "id": "stat-bangkit",
+        "value": "900",
+        "suffix": "+ hrs",
+        "label": "Bangkit ML Training"
+      }
+    ]
+  },
+  "skills": {
+    "meta": {
+      "eyebrow": "Capabilities & Tools",
+      "heading": "Technologies I build with"
+    },
+    "row1": [
+      {
+        "name": "Python",
+        "category": "Language",
+        "highlight": true,
+        "id": "r1-0"
+      },
+      {
+        "name": "TensorFlow",
+        "category": "ML Framework",
+        "highlight": true,
+        "id": "r1-2"
+      },
+      {
+        "name": "PyTorch",
+        "category": "ML Framework",
+        "highlight": false,
+        "id": "r1-1"
+      },
+      {
+        "name": "SQL",
+        "category": "Language",
+        "highlight": true,
+        "id": "row1-1790838957310"
+      },
+      {
+        "name": "Flask",
+        "category": "Backend Framework",
+        "highlight": true,
+        "id": "row1-1790839249701"
+      },
+      {
+        "name": "FastAPI",
+        "category": "Backend Framework",
+        "highlight": false,
+        "id": "r1-4"
+      },
+      {
+        "name": "Laravel",
+        "category": "Backend Framework",
+        "highlight": true,
+        "id": "row1-1790839174437"
+      },
+      {
+        "name": "React",
+        "category": "Frontend",
+        "highlight": true,
+        "id": "r1-5"
+      },
+      {
+        "name": "Next.js",
+        "category": "Full-Stack",
+        "highlight": true,
+        "id": "r1-7"
+      },
+      {
+        "name": "TypeScript",
+        "category": "Language",
+        "highlight": true,
+        "id": "r1-6"
+      },
+      {
+        "name": "JavaScript",
+        "category": "Language",
+        "highlight": false,
+        "id": "row1-1790836054022"
+      },
+      {
+        "name": "PHP",
+        "category": "Language",
+        "highlight": false,
+        "id": "row1-1790836065982"
+      },
+      {
+        "name": "Tailwind CSS",
+        "category": "Styling",
+        "highlight": false,
+        "id": "row1-1790836154014"
+      },
+      {
+        "name": "HTML & CSS",
+        "category": "Web Fundamentals",
+        "highlight": false,
+        "id": "row1-1790838981253"
+      },
+      {
+        "name": "REST API",
+        "category": "API Design",
+        "highlight": false,
+        "id": "row1-1790839295508"
+      },
+      {
+        "name": "LangChain",
+        "category": "LLM Framework",
+        "highlight": false,
+        "id": "r1-3"
+      },
+      {
+        "name": "Hugging Face",
+        "category": "Model Hub",
+        "highlight": false,
+        "id": "r1-8"
+      }
+    ],
+    "row2": [
+      {
+        "name": "Neo4j",
+        "category": "Graph Database",
+        "highlight": true,
+        "id": "r2-neo4j"
+      },
+      {
+        "name": "MySQL",
+        "category": "Database",
+        "highlight": true,
+        "id": "row2-1790839335988"
+      },
+      {
+        "name": "PostgreSQL",
+        "category": "Database",
+        "highlight": false,
+        "id": "r2-2"
+      },
+      {
+        "name": "Cloud Firestore",
+        "category": "NoSQL Database",
+        "highlight": false,
+        "id": "row2-1790839350244"
+      },
+      {
+        "name": "Docker",
+        "category": "Containers",
+        "highlight": true,
+        "id": "r2-0"
+      },
+      {
+        "name": "Git & GitHub",
+        "category": "Version Control",
+        "highlight": true,
+        "id": "r2-8"
+      },
+      {
+        "name": "Vercel",
+        "category": "Deployment",
+        "highlight": true,
+        "id": "row2-1790839378637"
+      },
+      {
+        "name": "Google Cloud",
+        "category": "Cloud Platform",
+        "highlight": false,
+        "id": "r2-5"
+      },
+      {
+        "name": "Node.js",
+        "category": "Runtime",
+        "highlight": false,
+        "id": "r2-6"
+      },
+      {
+        "name": "Redis",
+        "category": "Caching",
+        "highlight": false,
+        "id": "r2-3"
+      },
+      {
+        "name": "GraphQL",
+        "category": "API Protocol",
+        "highlight": false,
+        "id": "r2-7"
+      },
+      {
+        "name": "OpenAI API",
+        "category": "LLM API",
+        "highlight": false,
+        "id": "row2-1790836119022"
+      },
+      {
+        "name": "Gemini API",
+        "category": "LLM API",
+        "highlight": false,
+        "id": "row2-1790836129958"
+      },
+      {
+        "name": "Streamlit",
+        "category": "Data Apps",
+        "highlight": false,
+        "id": "row2-1790839405549"
+      },
+      {
+        "name": "Power BI",
+        "category": "BI Dashboard",
+        "highlight": false,
+        "id": "row2-1790839431445"
+      },
+      {
+        "name": "Claude Code",
+        "category": "AI Dev Workflow",
+        "highlight": false,
+        "id": "row2-1790836230621"
+      },
+      {
+        "name": "Codex",
+        "category": "AI Dev Workflow",
+        "highlight": false,
+        "id": "row2-1790836215270"
+      }
+    ],
+    "categories": [
+      {
+        "title": "AI & Machine Learning",
+        "description": "Building practical ML and deep learning systems—from dataset creation and transfer learning to explainable knowledge-graph recommenders.",
+        "skills": [
+          "Python",
+          "TensorFlow",
+          "Keras",
+          "Scikit-learn",
+          "PyTorch",
+          "Computer Vision",
+          "NLP",
+          "Knowledge Graphs (Neo4j)",
+          "LLMs & AI Automation",
+          "LangChain"
+        ],
+        "id": "cat-0"
+      },
+      {
+        "title": "Data & Analytics",
+        "description": "Cleaning complex datasets, engineering behavioral features, and turning raw metrics into clear, decision-ready business insights.",
+        "skills": [
+          "Pandas",
+          "NumPy",
+          "SQL",
+          "EDA",
+          "Feature Engineering",
+          "Data Modeling",
+          "Seaborn",
+          "Matplotlib",
+          "Streamlit",
+          "Power BI",
+          "Microsoft Excel"
+        ],
+        "id": "categories-1790839927204"
+      },
+      {
+        "title": "Full-Stack Software Engineering",
+        "description": "Developing end-to-end web applications with structured databases, clean backend APIs, and responsive user interfaces.",
+        "skills": [
+          "React",
+          "Next.js",
+          "TypeScript",
+          "JavaScript",
+          "Flask",
+          "FastAPI",
+          "Laravel",
+          "PHP",
+          "Node.js",
+          "REST API",
+          "Tailwind CSS"
+        ],
+        "id": "cat-1"
+      },
+      {
+        "title": "Cloud, Databases & Deployment",
+        "description": "Containerizing applications with Docker, managing relational and NoSQL databases, and shipping reliable web deployments.",
+        "skills": [
+          "Docker",
+          "Git & GitHub",
+          "MySQL",
+          "PostgreSQL",
+          "Cloud Firestore",
+          "Google Cloud",
+          "Vercel",
+          "Redis",
+          "Linux"
+        ],
+        "id": "cat-2"
+      }
+    ]
+  },
+  "experience": {
+    "meta": {
+      "eyebrow": "Career Path",
+      "heading": "Work Experience",
+      "subheading": "Hands-on internships and teaching spanning machine learning, data science, and full-stack development."
+    },
+    "items": [
+      {
+        "startDate": "2026-12-08",
+        "endDate": "",
+        "isCurrent": true,
+        "period": "Dec 2026 — Present",
+        "role": "Data Scientist (Project-Based Internship)",
+        "company": "Home Credit Indonesia × Rakamin Academy",
+        "type": "Virtual Internship",
+        "location": "Remote",
+        "description": "Currently enrolled in the virtual Project-Based Internship program organized by Home Credit Indonesia and Rakamin Academy, working through applied data science and business analytics case studies.",
+        "achievements": [],
+        "skills": [
+          "Python",
+          "Data Analysis",
+          "Machine Learning"
+        ],
+        "id": "exp-1796657564156"
+      },
+      {
+        "id": "exp-1",
+        "startDate": "2025-04-14",
+        "endDate": "2025-07-14",
+        "isCurrent": false,
+        "period": "Apr 2025 — Jul 2025",
+        "role": "Data Scientist Intern",
+        "company": "Pengadilan Negeri Bale Bandung",
+        "type": "Internship",
+        "location": "On-site",
+        "description": "Engineered a live AI-assisted judicial decision-support web tool that helps court personnel locate relevant legal precedents across 5,000+ historical rulings.",
+        "achievements": [
+          "Built a Case-Based Reasoning retrieval engine over 5,000+ legal case records, returning similar precedents in under one second.",
+          "Modeled relationships among judges, prosecutors, legal articles, and verdicts in a Neo4j Knowledge Graph to make recommendations transparent and explainable.",
+          "Shipped the full analytical pipeline inside a production Flask web application deployed on the court's official domain."
+        ],
+        "skills": [
+          "Python",
+          "Flask",
+          "Neo4j",
+          "Case-Based Reasoning",
+          "Knowledge Graph",
+          "Data Analysis",
+          "Data Modeling"
+        ]
+      },
+      {
+        "id": "exp-0",
+        "startDate": "2025-02-03",
+        "endDate": "2025-07-11",
+        "isCurrent": false,
+        "period": "Feb 2025 — Jul 2025",
+        "role": "Full-Stack Developer Intern",
+        "company": "Bandung Robotic School",
+        "type": "Internship",
+        "location": "Hybrid",
+        "description": "Owned the end-to-end delivery of an internal web application to centralize instructor attendance tracking and class scheduling.",
+        "achievements": [
+          "Built an Attendance & Instructor Scheduling System with Laravel 10 and MySQL tailored to daily operational workflows.",
+          "Managed the complete software lifecycle independently—from requirements gathering and relational database design to backend logic, Blade UI, and deployment.",
+          "Replaced manual administrative tracking with a unified web portal built for real institutional use."
+        ],
+        "skills": [
+          "Laravel",
+          "PHP",
+          "MySQL",
+          "Full-Stack Development",
+          "Database Design",
+          "Deployment"
+        ]
+      },
+      {
+        "id": "exp-2",
+        "startDate": "2022-11-01",
+        "endDate": "2025-02-07",
+        "isCurrent": false,
+        "period": "Nov 2022 — Feb 2025",
+        "role": "Robotics & Programming Instructor",
+        "company": "Bandung Robotic School",
+        "type": "Part-Time",
+        "location": "On-site",
+        "description": "Delivered structured STEM instruction and hands-on mentorship to K–12 students, bridging hardware assembly, embedded programming, and computational thinking.",
+        "achievements": [
+          "Taught progressive age-tailored curricula spanning mechanical assembly for elementary students, Scratch & Arduino fundamentals for middle schoolers, and advanced Arduino programming for high schoolers.",
+          "Translated technical engineering concepts into clear, project-based lessons while coaching students through debugging and iterative problem-solving."
+        ],
+        "skills": [
+          "Technical Communication",
+          "Mentoring",
+          "Curriculum Delivery",
+          "Arduino & Programming"
+        ]
+      }
+    ]
+  },
+  "portfolio": {
+    "meta": {
+      "eyebrow": "Portfolio",
+      "heading": "Selected Projects",
+      "subheading": "End-to-end builds spanning machine learning, data analytics, AI automation, and full-stack web applications."
+    },
+    "items": [
+      {
+        "name": "Judicial Verdict Recommendation System",
+        "category": "AI & Recommendation System",
+        "year": "2025",
+        "description": "Built to help court staff search legal precedents across 5,000+ rulings without manual file review. Combined a Case-Based Reasoning engine with a Neo4j Legal Knowledge Graph mapping judges, prosecutors, legal articles, and verdicts, then deployed it as a live Flask web application delivering explainable matches in under one second.",
+        "tags": [
+          "Python",
+          "Flask",
+          "Neo4j",
+          "Case-Based Reasoning",
+          "Knowledge Graph",
+          "Data Modeling",
+          "Data Analysis"
+        ],
+        "id": "port-1",
+        "image": "/images/uploads/port-1.webp",
+        "githubUrl": "https://github.com/Ilham2121/Sistem-Rekomendasi-Keputusan-Hakim-CBR-KG",
+        "liveUrl": "https://rekomendasi.pn-balebandung.go.id/"
+      },
+      {
+        "name": "Online Gambling Promotion Detection",
+        "category": "Computer Vision",
+        "year": "2026",
+        "description": "Addressed the lack of labeled domain data by independently collecting and annotating 6,200 images for online gambling promotion detection. Benchmarked fine-tuned MobileNetV2 against EfficientNetB0 using Transfer Learning—where fine-tuned MobileNetV2 narrowly outperformed EfficientNetB0—and integrated the winning model into a browser extension with a Cloud Firestore reporting dashboard.",
+        "tags": [
+          "Python",
+          "TensorFlow",
+          "Keras",
+          "MobileNetV2",
+          "EfficientNetB0",
+          "Transfer Learning",
+          "Computer Vision",
+          "Cloud Firestore",
+          "Browser Extension"
+        ],
+        "id": "port-0",
+        "image": "/images/uploads/port-0.webp",
+        "githubUrl": "https://github.com/Ilham2121/Online-Gambling-Detection-with-Browser-Extension",
+        "liveUrl": ""
+      },
+      {
+        "name": "User Behavior Analysis",
+        "category": "Data Analytics",
+        "year": "2026",
+        "description": "Analyzed a 106,811-row × 41-column streaming dataset using business-logic missing value imputation, time-based feature engineering, and Multi-Metric Composite Ranking to evaluate engagement quality beyond raw volume. Key finding: while web-mobile dominated traffic volume, the Android app delivered 7× higher engagement in watch duration.",
+        "tags": [
+          "Python",
+          "Pandas",
+          "NumPy",
+          "Seaborn",
+          "Google Colab",
+          "Data Cleaning",
+          "EDA",
+          "Feature Engineering",
+          "Data Analysis"
+        ],
+        "id": "port-1790872277108",
+        "image": "/images/uploads/port-1790872277108.webp",
+        "githubUrl": "",
+        "liveUrl": ""
+      },
+      {
+        "name": "Clipper Turbo",
+        "category": "AI Automation",
+        "year": "2026",
+        "description": "Built a local-first AI video-clipping studio that turns long-form YouTube or uploaded videos into short-form vertical clips directly on a laptop. Features automated AI hook detection and segment curation, 9:16 AI face-tracking smart crop, and Whisper ASR word-synced subtitles burned directly into the rendered video.",
+        "tags": [
+          "AI Automation",
+          "Whisper ASR",
+          "Computer Vision",
+          "Face Tracking",
+          "Video Processing",
+          "Local Inference"
+        ],
+        "image": "/images/uploads/f8fff057-ed01-4743-8493-2800344f3961.webp",
+        "githubUrl": "https://github.com/Ilham2121/Clipper-Turbo",
+        "liveUrl": "",
+        "id": "port-1796656967339"
+      },
+      {
+        "name": "Notabel",
+        "category": "AI Automation",
+        "year": "2026",
+        "description": "Created an AI-assisted Telegram bot (@notaumkm_bot) designed to simplify daily expense tracking for MSMEs and individual users. Automates transaction capture via chat and syncs structured records directly to spreadsheets for straightforward financial monitoring and analysis.",
+        "tags": [
+          "AI Automation",
+          "Telegram Bot",
+          "Finance Tracker",
+          "Spreadsheet",
+          "Data Analysis"
+        ],
+        "image": "/images/uploads/0be072e4-d9d5-4bd3-ae5a-9f6c6744f894.png",
+        "githubUrl": "",
+        "liveUrl": "t.me/notaumkm_bot",
+        "id": "port-1796657188571"
+      },
+      {
+        "name": "Attendance & Instructor Scheduling System",
+        "category": "Full-Stack Web App",
+        "year": "2025",
+        "description": "Designed and built a centralized Laravel and MySQL web application for Bandung Robotic School to replace manual instructor attendance and class scheduling workflows. Covered database schema design, backend business logic, and full deployment around real institutional requirements.",
+        "tags": [
+          "Laravel",
+          "PHP",
+          "MySQL",
+          "Blade",
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "Git & GitHub"
+        ],
+        "image": "/images/uploads/port-1790871180708.webp",
+        "githubUrl": "https://github.com/Ilham2121/aplikasi-web-abensi-dan-penjadwalan-pengajar-bandung-robotic-school-laravel",
+        "liveUrl": "",
+        "id": "port-1790871180708"
+      },
+      {
+        "name": "Dimsum App",
+        "category": "AI Application",
+        "year": "2024",
+        "description": "Served as an ML Engineer in a cross-disciplinary Bangkit Academy capstone team to build a biometric palm-recognition feature. Implemented a Siamese Network for one-shot identity verification from palm patterns and prepared the model for integration into an AI-powered mobile application.",
+        "tags": [
+          "Python",
+          "TensorFlow",
+          "Keras",
+          "Siamese Network",
+          "Deep Learning",
+          "Computer Vision"
+        ],
+        "id": "port-2",
+        "image": "/images/uploads/port-2.webp",
+        "githubUrl": "https://github.com/orgs/Dimsum-Capstone-Project/repositories",
+        "liveUrl": ""
+      },
+      {
+        "name": "Nusantara Disaster Simulator",
+        "category": "Interactive Web App",
+        "year": "2026",
+        "description": "Built an interactive 3D disaster simulation web platform modeling Indonesian geophysical hazards—including earthquakes and volcanic eruptions—grounded in scientific parameters from official disaster sources. Combines real-time Three.js visualization, physics simulation, and interactive mitigation education.",
+        "tags": [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "Three.js",
+          "Tailwind CSS",
+          "Framer Motion",
+          "Zustand",
+          "Howler.js",
+          "Playwright",
+          "Docker",
+          "Vercel"
+        ],
+        "image": "/images/uploads/port-1790871768852.webp",
+        "githubUrl": "https://github.com/Ilham2121/Nusantara-Disaster-Simulator",
+        "liveUrl": "https://nusantara-disaster-simulator.vercel.app/",
+        "id": "port-1790871768852"
+      }
+    ]
+  },
+  "certifications": {
+    "meta": {
+      "eyebrow": "Credentials & Learning",
+      "heading": "Licenses & Certifications",
+      "subheading": "Structured training across machine learning, deep learning, NLP, Python automation, and containerization."
+    },
+    "items": [
+      {
+        "title": "Dev Certification for Machine Learning with TensorFlow (DCML)",
+        "issuer": "Dev.id",
+        "year": "2025",
+        "badge": "Certified",
+        "credentialId": "8Y099LR024",
+        "skills": [
+          "TensorFlow",
+          "Machine Learning",
+          "Model Development"
+        ],
+        "link": "https://dev.id/certificate/verify/8Y099LR024",
+        "image": "",
+        "id": "cert-1796658885948"
+      },
+      {
+        "title": "Machine Learning Specialization",
+        "issuer": "DeepLearning.AI (Coursera)",
+        "year": "2024",
+        "badge": "Specialization",
+        "credentialId": "P8JWRIBE6WY6",
+        "skills": [
+          "Supervised Learning",
+          "Unsupervised Learning",
+          "Neural Networks",
+          "Recommender Systems",
+          "Scikit-learn"
+        ],
+        "link": "https://www.coursera.org/account/accomplishments/specialization/P8JWRIBE6WY6",
+        "image": "",
+        "id": "cert-1796658184244"
+      },
+      {
+        "title": "TensorFlow: Advanced Techniques Specialization",
+        "issuer": "DeepLearning.AI (Coursera)",
+        "year": "2025",
+        "badge": "Specialization",
+        "credentialId": "IG6T1Z52OOUJ",
+        "skills": [
+          "TensorFlow",
+          "Generative Deep Learning",
+          "Computer Vision"
+        ],
+        "link": "",
+        "image": "",
+        "id": "cert-1796658348852"
+      },
+      {
+        "title": "Natural Language Processing Specialization",
+        "issuer": "DeepLearning.AI (Coursera)",
+        "year": "2025",
+        "badge": "Specialization",
+        "credentialId": "C5HLCW6158L2",
+        "skills": [
+          "NLP",
+          "Sentiment Analysis",
+          "Sequence Models",
+          "Attention & Transformers",
+          "TensorFlow"
+        ],
+        "link": "",
+        "image": "",
+        "id": "cert-1796658471407"
+      },
+      {
+        "title": "Applied Machine Learning",
+        "issuer": "Dicoding",
+        "year": "2024",
+        "badge": "Course",
+        "credentialId": "L4PQEDOQOPO1",
+        "skills": [
+          "ML System Design",
+          "Sentiment Analysis",
+          "Computer Vision",
+          "Recommendation Systems"
+        ],
+        "link": "https://www.dicoding.com/certificates/L4PQEDOQOPO1",
+        "image": "",
+        "id": "cert-1796659267796"
+      },
+      {
+        "title": "Docker Containerization Competency",
+        "issuer": "DTGA",
+        "year": "2026",
+        "badge": "Certified",
+        "credentialId": "",
+        "skills": [
+          "Docker",
+          "CI/CD",
+          "DevOps"
+        ],
+        "link": "",
+        "image": "",
+        "id": "cert-1796659370005"
+      },
+      {
+        "title": "Google IT Automation with Python",
+        "issuer": "Google (Coursera)",
+        "year": "2024",
+        "badge": "Specialization",
+        "credentialId": "BYYB42YZ810L",
+        "skills": [
+          "Python",
+          "Automation",
+          "Git & GitHub",
+          "Troubleshooting"
+        ],
+        "link": "",
+        "image": "",
+        "id": "cert-1796658975244"
+      },
+      {
+        "title": "Python for Data Science, AI & Development",
+        "issuer": "IBM (Coursera)",
+        "year": "2024",
+        "badge": "Course",
+        "credentialId": "SDPCCRZZKE9W",
+        "skills": [
+          "Python",
+          "SQL",
+          "Data Analysis",
+          "Data Modeling",
+          "Data Visualization"
+        ],
+        "link": "",
+        "image": "",
+        "id": "cert-1796658675996"
+      },
+      {
+        "title": "Fundamental Machine Learning",
+        "issuer": "Dicoding",
+        "year": "2024",
+        "badge": "Course",
+        "credentialId": "NVP7QJ83WZR0",
+        "skills": [
+          "Machine Learning",
+          "Scikit-learn",
+          "Python"
+        ],
+        "link": "",
+        "image": "",
+        "id": "cert-1796659031700"
+      },
+      {
+        "title": "Data Visualization",
+        "issuer": "Dicoding",
+        "year": "2024",
+        "badge": "Course",
+        "credentialId": "MRZM8RY6KZYQ",
+        "skills": [
+          "Data Visualization",
+          "Matplotlib",
+          "Seaborn"
+        ],
+        "link": "",
+        "image": "",
+        "id": "cert-1796659080036"
+      },
+      {
+        "title": "English for Career Development",
+        "issuer": "University of Pennsylvania (Coursera)",
+        "year": "2024",
+        "badge": "Course",
+        "credentialId": "2JSCXQIBO1B6",
+        "skills": [
+          "Business English",
+          "Career Communication"
+        ],
+        "link": "",
+        "image": "",
+        "id": "cert-1796658784460"
+      }
+    ]
+  },
+  "activities": {
+    "meta": {
+      "eyebrow": "Programs & Training",
+      "heading": "Activities & Involvement",
+      "subheading": "Intensive technical training and cross-disciplinary engineering outside formal coursework."
+    },
+    "items": [
+      {
+        "role": "Machine Learning Cohort",
+        "event": "Bangkit Academy led by Google, GoTo, Traveloka",
+        "year": "2024",
+        "badge": "Intensive Program",
+        "description": "Completed 900+ hours of intensive training in Machine Learning, professional soft skills, and business English, culminating in a cross-disciplinary capstone project alongside Cloud Computing and Mobile Development peers.",
+        "tags": [
+          "Machine Learning",
+          "Cross-Functional Teamwork",
+          "Project Management",
+          "English Proficiency"
+        ],
+        "image": "/images/uploads/9df4ea4b-e216-4cff-8ab3-9af1a0c23f9e.webp",
+        "id": "act-1796702196205"
+      }
+    ]
+  },
+  "writing": {
+    "meta": {
+      "eyebrow": "Writing & Reflections",
+      "heading": "Selected Writing & Insights",
+      "subheading": "Essays exploring artificial intelligence adoption, technology, and lessons from building with data."
+    },
+    "items": [
+      {
+        "title": "Mengapa 80% Masyarakat Indonesia Optimis dengan Masa Depan Artificial Intelligence? Mari Kita Bedah!",
+        "readTime": "5 min read",
+        "date": "Jul 2025",
+        "platform": "Medium · ID",
+        "summary": "An Indonesian-language breakdown of why public optimism toward AI in Indonesia ranks among the highest globally—examining economic drivers, adoption patterns, and practical implications.",
+        "tags": [
+          "Artificial Intelligence",
+          "Technology",
+          "Economics",
+          "Indonesia"
+        ],
+        "link": "https://medium.com/@ilhamalyabdillah/mengapa-80-masyarakat-indonesia-optimis-dengan-masa-depan-artificial-intelligence-09d45ce09414",
+        "image": "/images/uploads/cca4b887-e5e7-4b40-821d-c8653d0b0279.webp",
+        "id": "wr-1796705468069"
+      },
+      {
+        "title": "Machine Learning Telah Mengajarkan Saya Tentang Tuhan dan Kehidupan: Sebuah Refleksi Personal",
+        "readTime": "5 min read",
+        "date": "Aug 2025",
+        "platform": "Medium · ID",
+        "summary": "A personal essay in Indonesian drawing parallels between how machine learning models iterate through error and how we learn, adapt, and grow in life.",
+        "tags": [
+          "Machine Learning",
+          "Personal Growth",
+          "Reflection"
+        ],
+        "link": "https://medium.com/@ilhamalyabdillah/machine-learning-telah-mengajarkan-saya-tentang-tuhan-dan-kehidupan-sebuah-refleksi-personal-d7a364f4e6d0",
+        "image": "/images/uploads/70fad9e1-a5e0-45e4-b029-1e9bd7b66f52.webp",
+        "id": "wr-1796703678869"
+      }
+    ]
+  },
+  "footer": {
+    "cta": "Open to roles in\nAI, Data & Dev.\nLet's connect.",
+    "tagline": "Informatics Engineering graduate building end-to-end across AI, data analytics, and full-stack software.",
+    "contactEmail": "ilhamalyabdillah@gmail.com",
+    "columns": {
+      "navigation": [
+        {
+          "label": "About",
+          "href": "#about"
+        },
+        {
+          "label": "Skills",
+          "href": "#tech-stack"
+        },
+        {
+          "label": "Experience",
+          "href": "#experience"
+        },
+        {
+          "label": "Projects",
+          "href": "#works"
+        },
+        {
+          "label": "Certifications",
+          "href": "#certifications"
+        },
+        {
+          "label": "Activities",
+          "href": "#activities"
+        },
+        {
+          "label": "Writing",
+          "href": "#writing"
+        }
+      ],
+      "expertise": [
+        {
+          "label": "AI & Machine Learning",
+          "href": "#tech-stack"
+        },
+        {
+          "label": "Data & Analytics",
+          "href": "#tech-stack"
+        },
+        {
+          "label": "Full-Stack Software",
+          "href": "#tech-stack"
+        },
+        {
+          "label": "Cloud & Deployment",
+          "href": "#tech-stack"
+        }
+      ],
+      "social": [
+        {
+          "label": "LinkedIn",
+          "href": "https://www.linkedin.com/in/ilham-aly-abdillah"
+        },
+        {
+          "label": "GitHub",
+          "href": "https://github.com/Ilham2121"
+        },
+        {
+          "label": "Email",
+          "href": "mailto:ilhamalyabdillah@gmail.com"
+        }
+      ]
+    }
+  }
+}

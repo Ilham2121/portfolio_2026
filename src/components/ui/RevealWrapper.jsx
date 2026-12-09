@@ -1,4 +1,3 @@
-import { useState, useEffect } from 'react';
 import { useReveal } from '../../hooks/useReveal';
 
 export default function RevealWrapper({
@@ -11,16 +10,8 @@ export default function RevealWrapper({
   gated = false,
   ready = true,
 }) {
-  const revealRef = useReveal({ threshold: 0.15 });
-  const [isReadyRevealed, setIsReadyRevealed] = useState(false);
-
-  useEffect(() => {
-    if (gated && ready) {
-      setIsReadyRevealed(true);
-    }
-  }, [gated, ready]);
-
-  const isRevealed = gated ? isReadyRevealed : false;
+  const revealRef = useReveal({ threshold: 0.12 });
+  const isRevealed = gated ? ready : false;
 
   const initialTransform = scale
     ? `translateY(${y}px) scale(${scale})`
@@ -43,4 +34,3 @@ export default function RevealWrapper({
     </Tag>
   );
 }
-

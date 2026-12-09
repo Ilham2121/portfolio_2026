@@ -15,14 +15,19 @@ const NAV_SECTIONS = [
   { path: '/admin/footer', label: 'Footer', icon: '▨' },
 ];
 
-export default function AdminSidebar({ collapsed, onToggle }) {
+export default function AdminSidebar({ collapsed, mobileOpen, onToggle, onCloseMobile }) {
   return (
-    <aside className={`admin-sidebar ${collapsed ? 'collapsed' : ''}`}>
+    <aside className={`admin-sidebar ${collapsed ? 'collapsed' : ''} ${mobileOpen ? 'mobile-open' : ''}`}>
       <div className="admin-sidebar-brand">
         <LogoMark size="1.5rem" color="var(--accent)" />
-        {!collapsed && <span>Admin Panel</span>}
-        <button className="admin-sidebar-toggle" onClick={onToggle} aria-label="Toggle sidebar">
-          {collapsed ? '▸' : '◂'}
+        {(!collapsed || mobileOpen) && <span>Admin Panel</span>}
+        <button
+          type="button"
+          className="admin-sidebar-toggle"
+          onClick={mobileOpen ? onCloseMobile : onToggle}
+          aria-label="Toggle sidebar"
+        >
+          {mobileOpen ? '×' : collapsed ? '▸' : '◂'}
         </button>
       </div>
 
@@ -31,15 +36,17 @@ export default function AdminSidebar({ collapsed, onToggle }) {
           <NavLink
             key={item.path}
             to={item.path}
+            title={item.label}
+            onClick={() => onCloseMobile?.()}
             className={({ isActive }) => `admin-nav-item ${isActive ? 'active' : ''}`}
           >
             <span className="admin-nav-icon">{item.icon}</span>
-            {!collapsed && <span className="admin-nav-label">{item.label}</span>}
+            {(!collapsed || mobileOpen) && <span className="admin-nav-label">{item.label}</span>}
           </NavLink>
         ))}
       </nav>
 
-      {!collapsed && (
+      {(!collapsed || mobileOpen) && (
         <div className="admin-sidebar-footer">
           <a href="/" className="admin-nav-item" target="_blank" rel="noopener noreferrer">
             <span className="admin-nav-icon">↗</span>

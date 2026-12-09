@@ -1,26 +1,40 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { LogoMark, ArrowRight } from '../icons/Icons';
 import { HERO_CARD_ITEMS } from '../../data/content';
 
 export default function HeroCard() {
   const [index, setIndex] = useState(0);
   const slotRef = useRef(null);
+  const timerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
 
   function animateSwap(dir, newIndex) {
     const slot = slotRef.current;
-    if (!slot) return;
-    slot.style.transition = 'opacity .3s, transform .3s';
-    slot.style.opacity = '0';
-    slot.style.transform = `translateY(${dir > 0 ? '-14' : '14'}px)`;
-
-    setTimeout(() => {
+    if (!slot) {
       setIndex(newIndex);
-      slot.style.transform = `translateY(${dir > 0 ? '14' : '-14'}px)`;
+      return;
+    }
+
+    if (timerRef.current) clearTimeout(timerRef.current);
+
+    slot.style.transition = 'opacity .25s, transform .25s';
+    slot.style.opacity = '0';
+    slot.style.transform = `translateY(${dir > 0 ? '-12' : '12'}px)`;
+
+    timerRef.current = setTimeout(() => {
+      setIndex(newIndex);
+      slot.style.transform = `translateY(${dir > 0 ? '12' : '-12'}px)`;
       requestAnimationFrame(() => {
-        slot.style.opacity = '1';
-        slot.style.transform = 'translateY(0)';
+        if (!slotRef.current) return;
+        slotRef.current.style.opacity = '1';
+        slotRef.current.style.transform = 'translateY(0)';
       });
-    }, 200);
+    }, 180);
   }
 
   function next(e) {
@@ -43,22 +57,22 @@ export default function HeroCard() {
             <LogoMark size="1.875rem" color="var(--accent-from)" />
           </div>
           <div className="hero-card-panel">
-            <div className="hero-card-slot" ref={slotRef}>
+            <div className="hero-card-slot" ref={slotRef} aria-live="polite">
               <div className="hero-card-caption">{item.caption}</div>
               <div className="hero-card-title">{item.title}</div>
             </div>
             <div className="hero-card-bottom">
-              <div className="hero-card-dots">
+              <div className="hero-card-dots" aria-hidden="true">
                 {HERO_CARD_ITEMS.map((_, i) => (
                   <span key={i} className={`hero-card-dot ${i === index ? 'active' : 'inactive'}`} />
                 ))}
               </div>
               <div className="hero-card-nav">
-                <button onClick={prev} aria-label="Previous">
-                  <ArrowRight size=".75rem" style={{ transform: 'rotate(180deg)' }} />
+                <button type="button" onClick={prev} aria-label="Previous highlight">
+                  <ArrowRight size=".875rem" style={{ transform: 'rotate(180deg)' }} />
                 </button>
-                <button onClick={next} aria-label="Next">
-                  <ArrowRight size=".75rem" />
+                <button type="button" onClick={next} aria-label="Next highlight">
+                  <ArrowRight size=".875rem" />
                 </button>
               </div>
             </div>

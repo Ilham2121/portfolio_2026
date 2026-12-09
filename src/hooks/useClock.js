@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 
 const MONTHS = [
-  'January','February','March','April','May','June',
-  'July','August','September','October','November','December'
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
 ];
 
 function formatTime(date) {
@@ -18,17 +18,27 @@ function formatDate(date) {
 }
 
 export function useClock() {
-  const [time, setTime] = useState(() => formatTime(new Date()));
-  const [date, setDate] = useState(() => formatDate(new Date()));
+  const [clock, setClock] = useState(() => {
+    const now = new Date();
+    return { time: formatTime(now), date: formatDate(now) };
+  });
 
   useEffect(() => {
-    const id = setInterval(() => {
+    let timeoutId;
+
+    function scheduleNextMinute() {
       const now = new Date();
-      setTime(formatTime(now));
-      setDate(formatDate(now));
-    }, 1000);
-    return () => clearInterval(id);
+      const msUntilNextMinute = (60 - now.getSeconds()) * 1000 - now.getMilliseconds() + 50;
+      timeoutId = setTimeout(() => {
+        const next = new Date();
+        setClock({ time: formatTime(next), date: formatDate(next) });
+        scheduleNextMinute();
+      }, msUntilNextMinute);
+    }
+
+    scheduleNextMinute();
+    return () => clearTimeout(timeoutId);
   }, []);
 
-  return { time, date };
+  return clock;
 }

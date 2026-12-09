@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { apiGet, apiPut } from '../hooks/useAdminApi';
-import { useAdminToast } from '../AdminApp';
+import { useAdminToast } from '../hooks/useAdminToast';
 import { WORK_EXPERIENCE } from '../../data/content';
 import {
   sortExperiencesNewestFirst,
@@ -66,21 +66,27 @@ export default function ExperiencePage() {
     });
   }, []);
 
-  async function handleSave() {
+  async function persist(nextData, successMessage = 'Experience berhasil disimpan') {
     setSaving(true);
     try {
       const payload = {
-        ...data,
-        items: sortExperiencesNewestFirst(data.items || []),
+        ...nextData,
+        items: sortExperiencesNewestFirst(nextData.items || []),
       };
-      await apiPut('experience', payload);
-      setData(payload);
-      toast('Experience berhasil disimpan', 'success');
+      const saved = await apiPut('experience', payload);
+      setData(saved);
+      toast(successMessage, 'success');
+      return true;
     } catch {
       toast('Gagal menyimpan', 'error');
+      return false;
     } finally {
       setSaving(false);
     }
+  }
+
+  function handleSave() {
+    persist(data);
   }
 
   function addItem() {
@@ -131,7 +137,7 @@ export default function ExperiencePage() {
     });
   }
 
-  function saveItem() {
+  async function saveItem() {
     const period = formatPeriodFromDates(editItem.startDate, editItem.endDate, editItem.isCurrent) || editItem.period;
     const itemToSave = {
       ...editItem,
@@ -146,15 +152,20 @@ export default function ExperiencePage() {
     }
 
     nextItems = sortExperiencesNewestFirst(nextItems);
-    setData({ ...data, items: nextItems });
-    setEditItem(null);
-    setEditIdx(null);
+    const ok = await persist(
+      { ...data, items: nextItems },
+      editIdx === -1 ? 'Experience ditambahkan & disimpan' : 'Experience diperbarui & disimpan'
+    );
+    if (ok) {
+      setEditItem(null);
+      setEditIdx(null);
+    }
   }
 
-  function deleteItem() {
+  async function deleteItem() {
     const items = data.items.filter((_, i) => i !== deleteTarget);
-    setData({ ...data, items });
-    setDeleteTarget(null);
+    const ok = await persist({ ...data, items }, 'Experience dihapus');
+    if (ok) setDeleteTarget(null);
   }
 
   if (!data) return <div className="admin-page"><p>Memuat...</p></div>;
@@ -214,11 +225,14 @@ export default function ExperiencePage() {
             <FormField label="Location" value={editItem.location} onChange={(v) => setEditItem({ ...editItem, location: v })} placeholder="Remote" />
           </div>
           <FormField label="Description" type="textarea" value={editItem.description} onChange={(v) => setEditItem({ ...editItem, description: v })} rows={3} />
-          <DynamicList
-            items={editItem.achievements || []}
-            onChange={(v) => setEditItem({ ...editItem, achievements: v })}
-            addLabel="Tambah achievement"
-          />
+          <div className="admin-field">
+            <label>Achievements</label>
+            <DynamicList
+              items={editItem.achievements || []}
+              onChange={(v) => setEditItem({ ...editItem, achievements: v })}
+              addLabel="Tambah achievement"
+            />
+          </div>
           <TagInput label="Skills" value={editItem.skills || []} onChange={(v) => setEditItem({ ...editItem, skills: v })} />
           <div className="admin-edit-actions">
             <button className="admin-btn outline small" onClick={() => { setEditItem(null); setEditIdx(null); }}>Batal</button>
@@ -228,7 +242,8 @@ export default function ExperiencePage() {
       )}
 
       <div className="admin-card">
-        <table className="admin-table">
+        <div className="admin-table-wrap">
+          <table className="admin-table">
           <thead>
             <tr>
               <th>Period</th>
@@ -258,6 +273,7 @@ export default function ExperiencePage() {
             )}
           </tbody>
         </table>
+        </div>
       </div>
 
       <ConfirmModal

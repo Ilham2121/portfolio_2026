@@ -11,26 +11,40 @@
       "id": "r1-0"
     },
     {
-      "name": "PyTorch",
-      "category": "AI / ML",
-      "highlight": true,
-      "id": "r1-1"
-    },
-    {
       "name": "TensorFlow",
       "category": "ML Framework",
+      "highlight": true,
       "id": "r1-2"
     },
     {
-      "name": "LangChain",
-      "category": "LLM Framework",
+      "name": "PyTorch",
+      "category": "ML Framework",
+      "highlight": false,
+      "id": "r1-1"
+    },
+    {
+      "name": "SQL",
+      "category": "Language",
       "highlight": true,
-      "id": "r1-3"
+      "id": "row1-1790838957310"
+    },
+    {
+      "name": "Flask",
+      "category": "Backend Framework",
+      "highlight": true,
+      "id": "row1-1790839249701"
     },
     {
       "name": "FastAPI",
       "category": "Backend Framework",
+      "highlight": false,
       "id": "r1-4"
+    },
+    {
+      "name": "Laravel",
+      "category": "Backend Framework",
+      "highlight": true,
+      "id": "row1-1790839174437"
     },
     {
       "name": "React",
@@ -39,25 +53,21 @@
       "id": "r1-5"
     },
     {
-      "name": "TypeScript",
-      "category": "Language",
-      "id": "r1-6"
-    },
-    {
       "name": "Next.js",
       "category": "Full-Stack",
+      "highlight": true,
       "id": "r1-7"
     },
     {
-      "name": "Hugging Face",
-      "category": "Model Hub",
-      "highlight": true,
-      "id": "r1-8"
-    },
-    {
-      "name": "Java Script",
+      "name": "TypeScript",
       "category": "Language",
       "highlight": true,
+      "id": "r1-6"
+    },
+    {
+      "name": "JavaScript",
+      "category": "Language",
+      "highlight": false,
       "id": "row1-1790836054022"
     },
     {
@@ -73,89 +83,99 @@
       "id": "row1-1790836154014"
     },
     {
-      "name": "SQL",
-      "category": "Language",
-      "highlight": true,
-      "id": "row1-1790838957310"
-    },
-    {
-      "name": "HTML",
-      "category": "Markup Language",
-      "highlight": true,
+      "name": "HTML & CSS",
+      "category": "Web Fundamentals",
+      "highlight": false,
       "id": "row1-1790838981253"
     },
     {
-      "name": "CSS",
-      "category": "Styling",
-      "highlight": false,
-      "id": "row1-1790839001061"
-    },
-    {
-      "name": "Deep Learning",
-      "category": "AI / ML",
-      "highlight": false,
-      "id": "row1-1790839100109"
-    },
-    {
-      "name": "Laravel",
-      "category": "Backend Framework",
-      "highlight": false,
-      "id": "row1-1790839174437"
-    },
-    {
-      "name": "Flask",
-      "category": "Backend Framework",
-      "highlight": false,
-      "id": "row1-1790839249701"
-    },
-    {
       "name": "REST API",
-      "category": "Web Development",
+      "category": "API Design",
       "highlight": false,
       "id": "row1-1790839295508"
+    },
+    {
+      "name": "LangChain",
+      "category": "LLM Framework",
+      "highlight": false,
+      "id": "r1-3"
+    },
+    {
+      "name": "Hugging Face",
+      "category": "Model Hub",
+      "highlight": false,
+      "id": "r1-8"
     }
   ],
   "row2": [
     {
-      "name": "Docker",
-      "category": "DevOps / Containers",
+      "name": "Neo4j",
+      "category": "Graph Database",
       "highlight": true,
-      "id": "r2-0"
+      "id": "r2-neo4j"
+    },
+    {
+      "name": "MySQL",
+      "category": "Database",
+      "highlight": true,
+      "id": "row2-1790839335988"
     },
     {
       "name": "PostgreSQL",
       "category": "Database",
-      "highlight": true,
+      "highlight": false,
       "id": "r2-2"
     },
     {
-      "name": "Redis",
-      "category": "Caching / Queue",
-      "id": "r2-3"
+      "name": "Cloud Firestore",
+      "category": "NoSQL Database",
+      "highlight": false,
+      "id": "row2-1790839350244"
+    },
+    {
+      "name": "Docker",
+      "category": "Containers",
+      "highlight": true,
+      "id": "r2-0"
+    },
+    {
+      "name": "Git & GitHub",
+      "category": "Version Control",
+      "highlight": true,
+      "id": "r2-8"
+    },
+    {
+      "name": "Vercel",
+      "category": "Deployment",
+      "highlight": true,
+      "id": "row2-1790839378637"
     },
     {
       "name": "Google Cloud",
       "category": "Cloud Platform",
+      "highlight": false,
       "id": "r2-5"
     },
     {
       "name": "Node.js",
       "category": "Runtime",
+      "highlight": false,
       "id": "r2-6"
+    },
+    {
+      "name": "Redis",
+      "category": "Caching",
+      "highlight": false,
+      "id": "r2-3"
     },
     {
       "name": "GraphQL",
       "category": "API Protocol",
+      "highlight": false,
       "id": "r2-7"
     },
     {
-      "name": "Git & GitHub",
-      "category": "Version Control",
-      "id": "r2-8",
-      "highlight": true
-    },
-    {
-      "name": "Open AI API",
+      "name": "OpenAI API",
       "category": "LLM API",
       "highlight": false,
       "id": "row2-1790836119022"
@@ -167,134 +187,99 @@
       "id": "row2-1790836129958"
     },
     {
-      "name": "Hermes Agent",
-      "category": "Agentic Tools",
-      "highlight": true,
-      "id": "row2-1790836181638"
-    },
-    {
-      "name": "Codex",
-      "category": "Agentic Coding",
-      "highlight": true,
-      "id": "row2-1790836215270"
-    },
-    {
-      "name": "Claude Code",
-      "category": "Agentic Coding",
-      "highlight": false,
-      "id": "row2-1790836230621"
-    },
-    {
-      "name": "OpenCode",
-      "category": "Agentic Coding",
-      "highlight": true,
-      "id": "row2-1790836247366"
-    },
-    {
-      "name": "MySQL",
-      "category": "Database",
-      "highlight": true,
-      "id": "row2-1790839335988"
-    },
-    {
-      "name": "NoSQL",
-      "category": "Database",
-      "highlight": false,
-      "id": "row2-1790839350244"
-    },
-    {
-      "name": "Vercel",
-      "category": "Deployment",
-      "highlight": true,
-      "id": "row2-1790839378637"
-    },
-    {
       "name": "Streamlit",
-      "category": "Data / App Dashboard",
+      "category": "Data Apps",
       "highlight": false,
       "id": "row2-1790839405549"
     },
     {
       "name": "Power BI",
-      "category": "BI / Dashboard",
+      "category": "BI Dashboard",
       "highlight": false,
       "id": "row2-1790839431445"
     },
     {
-      "name": "Antigravity",
-      "category": "Agentic Coding",
-      "highlight": true,
-      "id": "row2-1790839452133"
+      "name": "Claude Code",
+      "category": "AI Dev Workflow",
+      "highlight": false,
+      "id": "row2-1790836230621"
+    },
+    {
+      "name": "Codex",
+      "category": "AI Dev Workflow",
+      "highlight": false,
+      "id": "row2-1790836215270"
     }
   ],
   "categories": [
     {
       "title": "AI & Machine Learning",
-      "description": "Architecting intelligent pipelines, fine-tuning neural architectures, and deploying high-throughput inference endpoints.",
+      "description": "Building practical ML and deep learning systems—from dataset creation and transfer learning to explainable knowledge-graph recommenders.",
       "skills": [
-        "PyTorch",
+        "Python",
         "TensorFlow",
-        "LLMs & RAG",
-        "LangChain",
+        "Keras",
+        "Scikit-learn",
+        "PyTorch",
         "Computer Vision",
         "NLP",
-        "Model Quantization",
-        "FastAPI",
-        "Python",
-        "Keras",
-        "Scikit Learn"
+        "Knowledge Graphs (Neo4j)",
+        "LLMs & AI Automation",
+        "LangChain"
       ],
       "id": "cat-0"
     },
     {
+      "title": "Data & Analytics",
+      "description": "Cleaning complex datasets, engineering behavioral features, and turning raw metrics into clear, decision-ready business insights.",
+      "skills": [
+        "Pandas",
+        "NumPy",
+        "SQL",
+        "EDA",
+        "Feature Engineering",
+        "Data Modeling",
+        "Seaborn",
+        "Matplotlib",
+        "Streamlit",
+        "Power BI",
+        "Microsoft Excel"
+      ],
+      "id": "categories-1790839927204"
+    },
+    {
       "title": "Full-Stack Software Engineering",
-      "description": "Building resilient web ecosystems with sub-second response times, clean modular architectures, and tactile user interfaces.",
+      "description": "Developing end-to-end web applications with structured databases, clean backend APIs, and responsive user interfaces.",
       "skills": [
         "React",
-        "TypeScript",
         "Next.js",
-        "Node.js",
-        "State Management",
-        "REST / GraphQL",
+        "TypeScript",
+        "JavaScript",
+        "Flask",
+        "FastAPI",
         "Laravel",
         "PHP",
-        "Flask",
+        "Node.js",
         "REST API",
-        "FlaskAPI",
-        "JavaScript"
+        "Tailwind CSS"
       ],
       "id": "cat-1"
     },
     {
-      "title": "Cloud & Infrastructure",
-      "description": "Designing distributed cloud systems, containerization, and continuous delivery pipelines built for enterprise reliability.",
+      "title": "Cloud, Databases & Deployment",
+      "description": "Containerizing applications with Docker, managing relational and NoSQL databases, and shipping reliable web deployments.",
       "skills": [
         "Docker",
-        "GCP",
+        "Git & GitHub",
+        "MySQL",
         "PostgreSQL",
+        "Cloud Firestore",
+        "Google Cloud",
+        "Vercel",
         "Redis",
-        "CI/CD Pipelines",
-        "Linux Systems"
+        "Linux"
       ],
       "id": "cat-2"
-    },
-    {
-      "title": "Data & Analytics",
-      "description": "Engineering scalable data pipelines, modeling complex analytical structures, and translating raw data into high-impact business intelligence",
-      "skills": [
-        "Python",
-        "Pandas",
-        "NumPy",
-        "SQL",
-        "Seaborn",
-        "Matplotlib",
-        "EDA",
-        "Feature engineering",
-        "Streamlit",
-        "Power BI",
-        "Ms.Excel"
-      ],
-      "id": "categories-1790839927204"
     }
   ]
 }

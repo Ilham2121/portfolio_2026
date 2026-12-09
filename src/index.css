@@ -3,24 +3,26 @@
   --background: #ffffff;
   --foreground: #111111;
   --ink: #0a0a0a;
-  --muted: #8d8d8d;
-  --subtle: #b6b6b6;
+  --muted: #5f5f5f;
+  --subtle: #8c8c8c;
   --line: #e6e5e2;
   --surface: #f1f0ee;
   --surface-2: #e3e2df;
   --accent: #b15f2c;
+  --accent-hover: #974f23;
   --accent-from: #cf8047;
   --accent-to: #97501f;
   --hero-from: #ecebe9;
   --hero-to: #c9c9c9;
+
+  /* Layout */
+  --container-shell: 80rem;
 
   /* Radii */
   --radius-pill: 9999px;
   --radius-card: 2rem;
   --radius-card-sm: 1.25rem;
   --radius-control: 0.875rem;
-
-
 }
 
 * {
@@ -30,16 +32,19 @@
 }
 
 html {
-  font-size: 16px;
+  font-size: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: 'Onest', sans-serif;
-  overflow-x: hidden;
+  line-height: 1.5;
+  overflow-x: clip;
 }
 
 a {
@@ -61,6 +66,7 @@ ul {
 
 img {
   display: block;
+  max-width: 100%;
 }
 
 .sr-only {
@@ -81,39 +87,23 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
-    animation: none !important;
-    transition: none !important;
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-}
 
-/* Adaptive grid */
-@media (max-width: 1920px) {
-  html {
-    font-size: 0.833333vw;
-  }
-}
-
-@media (max-width: 1440px) {
-  html {
-    font-size: 1.111111vw;
-  }
-}
-
-@media (max-width: 1024px) {
-  html {
-    font-size: 1.5625vw;
-  }
-}
-
-@media (max-width: 640px) {
-  html {
-    font-size: 4.444444vw;
+  .reveal-item,
+  .line-reveal .line-inner {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 
 /* Shell */
 .shell {
+  width: 100%;
   max-width: var(--container-shell);
   margin-inline: auto;
 }
@@ -140,12 +130,12 @@ main[id] {
 
 .skip-link:focus {
   position: fixed;
-  left: 1rem;
-  top: 1rem;
-  z-index: 60;
+  left: max(1rem, env(safe-area-inset-left));
+  top: max(1rem, env(safe-area-inset-top));
+  z-index: 130;
   border-radius: var(--radius-control);
   background: var(--ink);
-  padding: .5rem 1rem;
+  padding: .625rem 1.125rem;
   font-size: .875rem;
   color: #fff;
   width: auto;

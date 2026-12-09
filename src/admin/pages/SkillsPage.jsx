@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { apiGet, apiPut } from '../hooks/useAdminApi';
-import { useAdminToast } from '../AdminApp';
+import { useAdminToast } from '../hooks/useAdminToast';
 import { TECH_STACK } from '../../data/content';
 import FormField from '../components/FormField';
 import TagInput from '../components/TagInput';
@@ -38,16 +38,23 @@ export default function SkillsPage() {
     });
   }, []);
 
-  async function handleSave() {
+  async function persist(nextData, successMessage = 'Skills berhasil disimpan') {
     setSaving(true);
     try {
-      await apiPut('skills', data);
-      toast('Skills berhasil disimpan', 'success');
+      const saved = await apiPut('skills', nextData);
+      setData(saved);
+      toast(successMessage, 'success');
+      return true;
     } catch {
       toast('Gagal menyimpan skills', 'error');
+      return false;
     } finally {
       setSaving(false);
     }
+  }
+
+  function handleSave() {
+    persist(data);
   }
 
   function currentList() {
@@ -64,22 +71,27 @@ export default function SkillsPage() {
     setEditIdx(-1);
   }
 
-  function saveItem() {
+  async function saveItem() {
     const list = [...currentList()];
     if (editIdx === -1) {
       list.push({ ...editItem, id: `${tab}-${Date.now()}` });
     } else {
       list[editIdx] = { ...list[editIdx], ...editItem };
     }
-    setData({ ...data, [tab]: list });
-    setEditItem(null);
-    setEditIdx(null);
+    const ok = await persist(
+      { ...data, [tab]: list },
+      editIdx === -1 ? 'Item ditambahkan & disimpan' : 'Item diperbarui & disimpan'
+    );
+    if (ok) {
+      setEditItem(null);
+      setEditIdx(null);
+    }
   }
 
-  function deleteItem() {
+  async function deleteItem() {
     const list = currentList().filter((_, i) => i !== deleteTarget);
-    setData({ ...data, [tab]: list });
-    setDeleteTarget(null);
+    const ok = await persist({ ...data, [tab]: list }, 'Item dihapus');
+    if (ok) setDeleteTarget(null);
   }
 
   if (!data) return <div className="admin-page"><p>Memuat...</p></div>;
@@ -151,7 +163,8 @@ export default function SkillsPage() {
       )}
 
       <div className="admin-card">
-        <table className="admin-table">
+        <div className="admin-table-wrap">
+          <table className="admin-table">
           <thead>
             <tr>
               {tab === 'categories' ? (
@@ -200,6 +213,7 @@ export default function SkillsPage() {
             )}
           </tbody>
         </table>
+        </div>
       </div>
 
       <ConfirmModal

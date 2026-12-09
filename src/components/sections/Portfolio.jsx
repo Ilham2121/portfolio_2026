@@ -1,51 +1,110 @@
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import { LogoMark, ArrowUpRight, XIcon, GitHubIcon, ExternalLink } from '../icons/Icons';
 import { usePortfolioData } from '../../hooks/usePortfolioData';
 import { PORTFOLIO } from '../../data/content';
+import { normalizeUrl, resolveText } from '../../utils/url';
 import Eyebrow from '../ui/Eyebrow';
 import LineReveal from '../ui/LineReveal';
 import RevealWrapper from '../ui/RevealWrapper';
+import CardCarousel from '../ui/CardCarousel';
 
 export default function Portfolio() {
   const { data: portData } = usePortfolioData('portfolio', null);
+  const eyebrow = resolveText(portData?.meta?.eyebrow, 'Portfolio');
+  const heading = resolveText(portData?.meta?.heading, 'Selected Work');
+  const subheading = resolveText(portData?.meta?.subheading, '');
   const items = portData?.items || PORTFOLIO;
   const [expandedId, setExpandedId] = useState(null);
+
+  const handleSlideChange = useCallback(() => {
+    setExpandedId(null);
+  }, []);
+
+  if (!items || items.length === 0) return null;
 
   function toggleExpand(id) {
     setExpandedId((prev) => (prev === id ? null : id));
   }
 
+  function handleCardClick(e, itemId, isActive, focusSlide) {
+    if (e.target.closest('a, button')) return;
+    if (!isActive) {
+      focusSlide();
+      return;
+    }
+    toggleExpand(itemId);
+  }
+
+  function handleBadgeClick(itemId, isActive, focusSlide) {
+    if (!isActive) {
+      focusSlide();
+      setExpandedId(itemId);
+      return;
+    }
+    toggleExpand(itemId);
+  }
+
+  function handleCardKeyDown(e, itemId) {
+    if (e.key === 'Escape' && expandedId === itemId) {
+      setExpandedId(null);
+    }
+  }
+
   return (
     <section className="portfolio" id="works">
       <div className="shell portfolio-inner">
-        <div className="portfolio-header">
-          <RevealWrapper>
-            <Eyebrow bordered>Portfolio</Eyebrow>
-          </RevealWrapper>
-          <LineReveal
-            lines={['Selected Work']}
-            delay={120}
-            className="portfolio-h2"
-          />
-        </div>
+        {(eyebrow || heading || subheading) && (
+          <div className="portfolio-header">
+            {eyebrow && (
+              <RevealWrapper>
+                <Eyebrow bordered>{eyebrow}</Eyebrow>
+              </RevealWrapper>
+            )}
+            {heading && (
+              <LineReveal
+                lines={[heading]}
+                delay={120}
+                className="portfolio-h2"
+              />
+            )}
+            {subheading && (
+              <RevealWrapper delay={200} y={10}>
+                <p className="section-subhead">{subheading}</p>
+              </RevealWrapper>
+            )}
+          </div>
+        )}
 
-        <ul className="portfolio-grid">
-          {items.map((item, idx) => {
-            const itemId = item.id || `port-${idx}`;
-            const isExpanded = expandedId === itemId;
+        <RevealWrapper delay={160} y={24}>
+          <CardCarousel
+            items={items}
+            variant="panoramic"
+            ariaLabel="Selected Work portfolio showcase"
+            itemLabel="project"
+            loop
+            onActiveChange={handleSlideChange}
+            renderItem={(item, idx, { isActive, focusSlide }) => {
+              const itemId = item.id || `port-${idx}`;
+              const isExpanded = expandedId === itemId && isActive;
+              const githubHref = normalizeUrl(item.githubUrl);
+              const liveHref = normalizeUrl(item.liveUrl || item.link);
+              const projectName = resolveText(item.name);
 
-            return (
-              <RevealWrapper key={itemId} as="li" delay={idx * 90} y={48}>
-                <article className={`portfolio-card ${isExpanded ? 'is-expanded' : ''}`}>
+              return (
+                <article
+                  className={`portfolio-card ${isExpanded ? 'is-expanded' : ''} ${isActive ? 'is-focused' : ''}`}
+                  onClick={(e) => handleCardClick(e, itemId, isActive, focusSlide)}
+                  onKeyDown={(e) => handleCardKeyDown(e, itemId)}
+                >
                   <div className="portfolio-meta">
                     <span>{item.category} — {item.year}</span>
                     <button
                       type="button"
                       className={`portfolio-badge ${isExpanded ? 'is-active' : ''}`}
-                      onClick={() => toggleExpand(itemId)}
+                      onClick={() => handleBadgeClick(itemId, isActive, focusSlide)}
                       aria-expanded={isExpanded}
-                      aria-label={isExpanded ? `Tutup detail ${item.name}` : `Buka detail ${item.name}`}
-                      title={isExpanded ? 'Tutup detail' : 'Buka detail'}
+                      aria-label={isExpanded ? `Close details for ${projectName}` : `Open details for ${projectName}`}
+                      title={isExpanded ? 'Close details' : 'View details'}
                     >
                       {isExpanded ? <XIcon size=".875rem" /> : <ArrowUpRight />}
                     </button>
@@ -53,27 +112,36 @@ export default function Portfolio() {
 
                   <div className="portfolio-center">
                     {item.image ? (
-                      <img src={item.image} alt={item.name} className="portfolio-cover-img" />
+                      <img
+                        src={item.image}
+                        alt={projectName}
+                        className="portfolio-cover-img"
+                        loading={idx < 2 ? 'eager' : 'lazy'}
+                        decoding="async"
+                        draggable="false"
+                      />
                     ) : (
                       <LogoMark size="4.5rem" />
                     )}
                   </div>
-                  {!item.image && <span className="portfolio-reg">®</span>}
+                  {!item.image && <span className="portfolio-reg" aria-hidden="true">®</span>}
 
-                  {/* Preview: only project title shown */}
                   <div className="portfolio-bottom">
-                    <h3>{item.name}</h3>
+                    <h3>{projectName}</h3>
+                    {!isActive && (
+                      <span className="portfolio-peek-hint" aria-hidden="true">View project</span>
+                    )}
                   </div>
 
-                  {/* Details Overlay: Description, Tags, and optional links */}
                   <div
                     className={`portfolio-details-overlay ${isExpanded ? 'is-open' : ''}`}
                     aria-hidden={!isExpanded}
+                    inert={!isExpanded}
                   >
                     <div className="portfolio-details-inner">
                       <div className="portfolio-details-header">
                         <span className="portfolio-details-tagline">{item.category} — {item.year}</span>
-                        <h3 className="portfolio-details-title">{item.name}</h3>
+                        <h3 className="portfolio-details-title">{projectName}</h3>
                       </div>
 
                       {item.description && (
@@ -88,27 +156,25 @@ export default function Portfolio() {
                         </div>
                       )}
 
-                      {(item.githubUrl || item.liveUrl || item.link) && (
+                      {(githubHref || liveHref) && (
                         <div className="portfolio-details-actions">
-                          {item.githubUrl && (
+                          {githubHref && (
                             <a
-                              href={item.githubUrl}
+                              href={githubHref}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="portfolio-action-btn portfolio-btn-github"
-                              onClick={(e) => e.stopPropagation()}
                             >
                               <GitHubIcon size=".875rem" />
                               <span>GitHub</span>
                             </a>
                           )}
-                          {(item.liveUrl || item.link) && (
+                          {liveHref && (
                             <a
-                              href={item.liveUrl || item.link}
+                              href={liveHref}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="portfolio-action-btn portfolio-btn-live"
-                              onClick={(e) => e.stopPropagation()}
                             >
                               <ExternalLink size=".875rem" />
                               <span>Live Project</span>
@@ -119,10 +185,10 @@ export default function Portfolio() {
                     </div>
                   </div>
                 </article>
-              </RevealWrapper>
-            );
-          })}
-        </ul>
+              );
+            }}
+          />
+        </RevealWrapper>
       </div>
     </section>
   );

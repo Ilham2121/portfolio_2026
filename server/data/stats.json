@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "id": "stat-gpa",
+      "value": "3.78",
+      "suffix": "/4.0",
+      "label": "Cum Laude GPA"
+    },
+    {
+      "id": "stat-exp",
+      "value": "3",
+      "suffix": "+",
+      "label": "Years Academic & Project Experience"
+    },
+    {
+      "id": "stat-english",
+      "value": "B1",
+      "suffix": "",
+      "label": "English Proficiency"
+    },
+    {
+      "id": "stat-bangkit",
+      "value": "900",
+      "suffix": "+ hrs",
+      "label": "Bangkit ML Training"
+    }
+  ]
+}

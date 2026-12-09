@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { apiGet, apiPut } from '../hooks/useAdminApi';
-import { useAdminToast } from '../AdminApp';
+import { useAdminToast } from '../hooks/useAdminToast';
 import { ACTIVITIES } from '../../data/content';
 import FormField from '../components/FormField';
 import TagInput from '../components/TagInput';
@@ -8,7 +8,7 @@ import ImageUploader from '../components/ImageUploader';
 import ConfirmModal from '../components/ConfirmModal';
 
 function emptyActivity() {
-  return { role: '', event: '', year: '', badge: '', description: '', tags: [], image: '' };
+  return { role: '', event: '', year: '', badge: '', description: '', tags: [], link: '', image: '' };
 }
 
 export default function ActivitiesPage() {
@@ -26,41 +26,52 @@ export default function ActivitiesPage() {
       } else {
         setData({
           meta: { eyebrow: ACTIVITIES.eyebrow, heading: ACTIVITIES.heading, subheading: ACTIVITIES.subheading },
-          items: ACTIVITIES.items.map((a, i) => ({ ...a, id: `act-${i}`, image: '' })),
+          items: [],
         });
       }
     });
   }, []);
 
-  async function handleSave() {
+  async function persist(nextData, successMessage = 'Activities berhasil disimpan') {
     setSaving(true);
     try {
-      await apiPut('activities', data);
-      toast('Activities berhasil disimpan', 'success');
+      const saved = await apiPut('activities', nextData);
+      setData(saved);
+      toast(successMessage, 'success');
+      return true;
     } catch {
       toast('Gagal menyimpan', 'error');
+      return false;
     } finally {
       setSaving(false);
     }
   }
 
+  function handleSave() {
+    persist(data);
+  }
+
   function addItem() { setEditItem(emptyActivity()); setEditIdx(-1); }
 
-  function saveItem() {
+  async function saveItem() {
     const items = [...(data.items || [])];
     if (editIdx === -1) {
       items.push({ ...editItem, id: `act-${Date.now()}` });
     } else {
       items[editIdx] = { ...items[editIdx], ...editItem };
     }
-    setData({ ...data, items });
-    setEditItem(null);
-    setEditIdx(null);
+    const nextData = { ...data, items };
+    const ok = await persist(nextData, editIdx === -1 ? 'Activity ditambahkan & disimpan' : 'Activity diperbarui & disimpan');
+    if (ok) {
+      setEditItem(null);
+      setEditIdx(null);
+    }
   }
 
-  function deleteItem() {
-    setData({ ...data, items: data.items.filter((_, i) => i !== deleteTarget) });
-    setDeleteTarget(null);
+  async function deleteItem() {
+    const nextData = { ...data, items: data.items.filter((_, i) => i !== deleteTarget) };
+    const ok = await persist(nextData, 'Activity dihapus');
+    if (ok) setDeleteTarget(null);
   }
 
   if (!data) return <div className="admin-page"><p>Memuat...</p></div>;
@@ -70,9 +81,9 @@ export default function ActivitiesPage() {
       <div className="admin-page-header">
         <h2>Activities & Involvement</h2>
         <div className="admin-page-actions">
-          <button className="admin-btn outline" onClick={addItem}>+ Tambah</button>
-          <button className="admin-btn primary" onClick={handleSave} disabled={saving}>
-            {saving ? 'Menyimpan...' : 'Simpan'}
+          <button type="button" className="admin-btn outline" onClick={addItem}>+ Tambah</button>
+          <button type="button" className="admin-btn primary" onClick={handleSave} disabled={saving}>
+            {saving ? 'Menyimpan...' : 'Simpan Header'}
           </button>
         </div>
       </div>
@@ -80,9 +91,9 @@ export default function ActivitiesPage() {
       <div className="admin-card">
         <h3 className="admin-card-title">Section Header</h3>
         <div className="admin-form-grid">
-          <FormField label="Eyebrow" value={data.meta?.eyebrow || ''} onChange={(v) => setData({ ...data, meta: { ...data.meta, eyebrow: v } })} />
-          <FormField label="Heading" value={data.meta?.heading || ''} onChange={(v) => setData({ ...data, meta: { ...data.meta, heading: v } })} />
-          <FormField label="Subheading" value={data.meta?.subheading || ''} onChange={(v) => setData({ ...data, meta: { ...data.meta, subheading: v } })} />
+          <FormField label="Eyebrow" value={data.meta?.eyebrow ?? ''} onChange={(v) => setData({ ...data, meta: { ...data.meta, eyebrow: v } })} placeholder="Kosongkan untuk menyembunyikan" />
+          <FormField label="Heading" value={data.meta?.heading ?? ''} onChange={(v) => setData({ ...data, meta: { ...data.meta, heading: v } })} placeholder="Kosongkan untuk menyembunyikan" />
+          <FormField label="Subheading" value={data.meta?.subheading ?? ''} onChange={(v) => setData({ ...data, meta: { ...data.meta, subheading: v } })} placeholder="Kosongkan untuk menyembunyikan" />
         </div>
       </div>
 
@@ -93,49 +104,60 @@ export default function ActivitiesPage() {
             <FormField label="Role" value={editItem.role} onChange={(v) => setEditItem({ ...editItem, role: v })} required />
             <FormField label="Event" value={editItem.event} onChange={(v) => setEditItem({ ...editItem, event: v })} required />
             <FormField label="Year" value={editItem.year} onChange={(v) => setEditItem({ ...editItem, year: v })} />
-            <FormField label="Badge" value={editItem.badge} onChange={(v) => setEditItem({ ...editItem, badge: v })} placeholder="Champion / Community / Research" />
+            <FormField label="Badge" value={editItem.badge} onChange={(v) => setEditItem({ ...editItem, badge: v })} placeholder="Bootcamp / Champion / Community" />
+            <FormField label="Link Dokumen / Bukti (opsional)" value={editItem.link || ''} onChange={(v) => setEditItem({ ...editItem, link: v })} placeholder="https://..." />
           </div>
           <FormField label="Description" type="textarea" value={editItem.description} onChange={(v) => setEditItem({ ...editItem, description: v })} rows={3} />
           <TagInput label="Tags" value={editItem.tags || []} onChange={(v) => setEditItem({ ...editItem, tags: v })} />
-          <ImageUploader label="Event Photo (opsional)" value={editItem.image || ''} onChange={(v) => setEditItem({ ...editItem, image: v })} />
+          <ImageUploader label="Foto / Dokumen Bukti (opsional)" value={editItem.image || ''} onChange={(v) => setEditItem({ ...editItem, image: v })} />
           <div className="admin-edit-actions">
-            <button className="admin-btn outline small" onClick={() => { setEditItem(null); setEditIdx(null); }}>Batal</button>
-            <button className="admin-btn primary small" onClick={saveItem}>Simpan</button>
+            <button type="button" className="admin-btn outline small" onClick={() => { setEditItem(null); setEditIdx(null); }}>Batal</button>
+            <button type="button" className="admin-btn primary small" onClick={saveItem} disabled={saving}>
+              {saving ? 'Menyimpan...' : 'Simpan Item'}
+            </button>
           </div>
         </div>
       )}
 
       <div className="admin-card">
-        <table className="admin-table">
-          <thead>
-            <tr>
-              <th>Role</th>
-              <th>Event</th>
-              <th>Year</th>
-              <th>Badge</th>
-              <th style={{ width: '7rem' }}>Aksi</th>
-            </tr>
-          </thead>
-          <tbody>
-            {(data.items || []).map((item, idx) => (
-              <tr key={item.id || idx}>
-                <td>{item.role}</td>
-                <td>{item.event}</td>
-                <td>{item.year}</td>
-                <td><span className="admin-mini-tag">{item.badge}</span></td>
-                <td>
-                  <div className="admin-row-actions">
-                    <button className="admin-btn ghost small" onClick={() => { setEditIdx(idx); setEditItem({ ...item }); }}>Edit</button>
-                    <button className="admin-btn danger-ghost small" onClick={() => setDeleteTarget(idx)}>Hapus</button>
-                  </div>
-                </td>
+        <div className="admin-table-wrap">
+          <table className="admin-table">
+            <thead>
+              <tr>
+                <th>Role</th>
+                <th>Event</th>
+                <th>Year</th>
+                <th>Bukti</th>
+                <th style={{ width: '7rem' }}>Aksi</th>
               </tr>
-            ))}
-            {(!data.items || data.items.length === 0) && (
-              <tr><td colSpan={5} className="admin-td-empty">Belum ada data</td></tr>
-            )}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {(data.items || []).map((item, idx) => (
+                <tr key={item.id || idx}>
+                  <td>{item.role}</td>
+                  <td>{item.event}</td>
+                  <td>{item.year}</td>
+                  <td>
+                    <div className="admin-portfolio-links">
+                      {item.badge && <span className="admin-mini-tag">{item.badge}</span>}
+                      {item.image && <span className="admin-link-badge">Dokumen</span>}
+                      {item.link && <span className="admin-link-badge">Link</span>}
+                    </div>
+                  </td>
+                  <td>
+                    <div className="admin-row-actions">
+                      <button type="button" className="admin-btn ghost small" onClick={() => { setEditIdx(idx); setEditItem({ ...item }); }}>Edit</button>
+                      <button type="button" className="admin-btn danger-ghost small" onClick={() => setDeleteTarget(idx)}>Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+              {(!data.items || data.items.length === 0) && (
+                <tr><td colSpan={5} className="admin-td-empty">Belum ada data (section disembunyikan di website publik)</td></tr>
+              )}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <ConfirmModal isOpen={deleteTarget !== null} message="Activity ini akan dihapus." onConfirm={deleteItem} onCancel={() => setDeleteTarget(null)} />

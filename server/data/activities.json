@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "eyebrow": "Programs & Training",
+    "heading": "Activities & Involvement",
+    "subheading": "Intensive technical training and cross-disciplinary engineering outside formal coursework."
+  },
+  "items": [
+    {
+      "role": "Machine Learning Cohort",
+      "event": "Bangkit Academy led by Google, GoTo, Traveloka",
+      "year": "2024",
+      "badge": "Intensive Program",
+      "description": "Completed 900+ hours of intensive training in Machine Learning, professional soft skills, and business English, culminating in a cross-disciplinary capstone project alongside Cloud Computing and Mobile Development peers.",
+      "tags": [
+        "Machine Learning",
+        "Cross-Functional Teamwork",
+        "Project Management",
+        "English Proficiency"
+      ],
+      "image": "/images/uploads/9df4ea4b-e216-4cff-8ab3-9af1a0c23f9e.webp",
+      "id": "act-1796702196205"
+    }
+  ]
+}

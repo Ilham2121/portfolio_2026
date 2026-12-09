@@ -1,4 +1,3 @@
-import { useState, useEffect } from 'react';
 import { useReveal } from '../../hooks/useReveal';
 
 export default function LineReveal({
@@ -10,16 +9,8 @@ export default function LineReveal({
   gated = false,
   ready = true,
 }) {
-  const revealRef = useReveal({ threshold: 0.15 });
-  const [isReadyRevealed, setIsReadyRevealed] = useState(false);
-
-  useEffect(() => {
-    if (gated && ready) {
-      setIsReadyRevealed(true);
-    }
-  }, [gated, ready]);
-
-  const isRevealed = gated ? isReadyRevealed : false;
+  const revealRef = useReveal({ threshold: 0.12 });
+  const isRevealed = gated ? ready : false;
 
   return (
     <Tag
@@ -39,4 +30,3 @@ export default function LineReveal({
     </Tag>
   );
 }
-

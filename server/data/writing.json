@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "eyebrow": "Writing & Reflections",
+    "heading": "Selected Writing & Insights",
+    "subheading": "Essays exploring artificial intelligence adoption, technology, and lessons from building with data."
+  },
+  "items": [
+    {
+      "title": "Mengapa 80% Masyarakat Indonesia Optimis dengan Masa Depan Artificial Intelligence? Mari Kita Bedah!",
+      "readTime": "5 min read",
+      "date": "Jul 2025",
+      "platform": "Medium · ID",
+      "summary": "An Indonesian-language breakdown of why public optimism toward AI in Indonesia ranks among the highest globally—examining economic drivers, adoption patterns, and practical implications.",
+      "tags": [
+        "Artificial Intelligence",
+        "Technology",
+        "Economics",
+        "Indonesia"
+      ],
+      "link": "https://medium.com/@ilhamalyabdillah/mengapa-80-masyarakat-indonesia-optimis-dengan-masa-depan-artificial-intelligence-09d45ce09414",
+      "image": "/images/uploads/cca4b887-e5e7-4b40-821d-c8653d0b0279.webp",
+      "id": "wr-1796705468069"
+    },
+    {
+      "title": "Machine Learning Telah Mengajarkan Saya Tentang Tuhan dan Kehidupan: Sebuah Refleksi Personal",
+      "readTime": "5 min read",
+      "date": "Aug 2025",
+      "platform": "Medium · ID",
+      "summary": "A personal essay in Indonesian drawing parallels between how machine learning models iterate through error and how we learn, adapt, and grow in life.",
+      "tags": [
+        "Machine Learning",
+        "Personal Growth",
+        "Reflection"
+      ],
+      "link": "https://medium.com/@ilhamalyabdillah/machine-learning-telah-mengajarkan-saya-tentang-tuhan-dan-kehidupan-sebuah-refleksi-personal-d7a364f4e6d0",
+      "image": "/images/uploads/70fad9e1-a5e0-45e4-b029-1e9bd7b66f52.webp",
+      "id": "wr-1796703678869"
+    }
+  ]
+}

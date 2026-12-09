@@ -1,25 +1,33 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { LogoMark, GridMenu } from '../icons/Icons';
-import { useClock } from '../../hooks/useClock';
 import { useLenis } from '../../hooks/useLenis';
 import { useActiveSection } from '../../hooks/useActiveSection';
+import { useSiteVisibility } from '../../hooks/usePortfolioData';
 import { SITE, NAV_ITEMS } from '../../data/content';
+import ClockChip from './ClockChip';
 import '../../styles/header.css';
 
-const SECTION_IDS = NAV_ITEMS.map((item) => item.target).filter((t) => t !== 'contact');
-
 export default function Header({ ready, onOpenNav, onOpenModal }) {
-  const { time, date } = useClock();
   const { scrollTo } = useLenis();
-  const activeSection = useActiveSection(SECTION_IDS, 160);
+  const visibility = useSiteVisibility();
+
+  const visibleNavItems = useMemo(
+    () => NAV_ITEMS.filter((item) => !item.optionalKey || visibility[item.optionalKey]),
+    [visibility]
+  );
+
+  const sectionIds = useMemo(
+    () => visibleNavItems.map((item) => item.target).filter((t) => t !== 'contact'),
+    [visibleNavItems]
+  );
+
+  const activeSection = useActiveSection(sectionIds, 160);
   const [scrolled, setScrolled] = useState(false);
   const [revealed, setRevealed] = useState(false);
 
   useEffect(() => {
-    if (!ready) return;
-    const timer = setTimeout(() => {
-      setRevealed(true);
-    }, 150);
+    if (!ready) return undefined;
+    const timer = setTimeout(() => setRevealed(true), 120);
     return () => clearTimeout(timer);
   }, [ready]);
 
@@ -44,6 +52,7 @@ export default function Header({ ready, onOpenNav, onOpenModal }) {
     <header className={`site-header ${revealed ? 'revealed' : ''} ${scrolled ? 'scrolled' : ''}`}>
       <div className="shell header-inner">
         <button
+          type="button"
           className="header-brand"
           onClick={() => scrollTo('home')}
           aria-label={`${SITE.name} — Home`}
@@ -54,11 +63,12 @@ export default function Header({ ready, onOpenNav, onOpenModal }) {
 
         <nav className="header-nav" aria-label="Primary navigation">
           <ul>
-            {NAV_ITEMS.map((item) => {
+            {visibleNavItems.map((item) => {
               const isCurrent = activeSection === item.target;
               return (
                 <li key={item.label}>
                   <button
+                    type="button"
                     onClick={() => handleNavClick(item)}
                     aria-current={isCurrent ? 'page' : undefined}
                     className="header-nav-link"
@@ -72,13 +82,13 @@ export default function Header({ ready, onOpenNav, onOpenModal }) {
         </nav>
 
         <div className="header-right">
-          <div className="clock-chip" aria-label={`Current time: ${time}`}>
-            <span className="clock-label">Local time</span>
-            <span className="clock-time">{time}</span>
-            <span className="clock-sep" aria-hidden="true">•</span>
-            <span className="clock-date">{date}</span>
-          </div>
-          <button className="menu-btn" onClick={onOpenNav} aria-label="Open navigation menu">
+          <ClockChip />
+          <button
+            type="button"
+            className="menu-btn"
+            onClick={onOpenNav}
+            aria-label="Open navigation menu"
+          >
             <GridMenu />
             <span className="menu-btn-text">Menu</span>
           </button>

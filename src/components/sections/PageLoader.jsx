@@ -7,7 +7,8 @@ function easeInOutCubic(t) {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 }
 
-const FILL_MS = 1300;
+const FILL_MS = 750;
+const EXIT_MS = 480;
 
 export default function PageLoader({ onComplete }) {
   const [progress, setProgress] = useState(0);
@@ -17,6 +18,9 @@ export default function PageLoader({ onComplete }) {
   const centerRef = useRef(null);
 
   useEffect(() => {
+    let rafId = 0;
+    let exitDelayId = 0;
+
     startRef.current = performance.now();
 
     function tick(now) {
@@ -25,18 +29,23 @@ export default function PageLoader({ onComplete }) {
       const p = Math.round(easeInOutCubic(t) * 100);
       setProgress(p);
 
-      if (p < 100) {
-        requestAnimationFrame(tick);
+      if (t < 1) {
+        rafId = requestAnimationFrame(tick);
       } else {
-        setTimeout(() => setExiting(true), 100);
+        exitDelayId = setTimeout(() => setExiting(true), 80);
       }
     }
 
-    requestAnimationFrame(tick);
+    rafId = requestAnimationFrame(tick);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      clearTimeout(exitDelayId);
+    };
   }, []);
 
   useEffect(() => {
-    if (!exiting) return;
+    if (!exiting) return undefined;
 
     const center = centerRef.current;
     const loader = loaderRef.current;
@@ -45,16 +54,23 @@ export default function PageLoader({ onComplete }) {
       center.style.transform = 'translateY(-12px)';
     }
     if (loader) {
-      loader.style.transition = 'transform .7s cubic-bezier(.22,1,.36,1)';
+      loader.style.transition = `transform ${EXIT_MS}ms cubic-bezier(.22,1,.36,1)`;
       loader.style.transform = 'translateY(-100%)';
     }
 
-    const timer = setTimeout(() => onComplete?.(), 700);
+    const timer = setTimeout(() => {
+      try {
+        sessionStorage.setItem('portfolio_loader_seen', '1');
+      } catch {
+        // Ignore storage errors in restricted browsing modes
+      }
+      onComplete?.();
+    }, EXIT_MS);
     return () => clearTimeout(timer);
   }, [exiting, onComplete]);
 
   return (
-    <div className="page-loader" ref={loaderRef}>
+    <div className="page-loader" ref={loaderRef} aria-hidden="true">
       <div className="loader-center" ref={centerRef}>
         <div className="loader-brand">
           <LogoMark size="1.875rem" color="var(--accent-from)" />

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { apiGet, apiPut } from '../hooks/useAdminApi';
-import { useAdminToast } from '../AdminApp';
+import { useAdminToast } from '../hooks/useAdminToast';
 import { FOOTER } from '../../data/content';
 import FormField from '../components/FormField';
 import DynamicList from '../components/DynamicList';
@@ -36,14 +36,24 @@ export default function FooterPage() {
     <div className="admin-page">
       <div className="admin-page-header">
         <h2>Footer Content</h2>
-        <button className="admin-btn primary" onClick={handleSave} disabled={saving}>
+        <button type="button" className="admin-btn primary" onClick={handleSave} disabled={saving}>
           {saving ? 'Menyimpan...' : 'Simpan Perubahan'}
         </button>
       </div>
 
       <div className="admin-card">
-        <h3 className="admin-card-title">Teks Footer</h3>
-        <FormField label="CTA Text" value={data.cta || ''} onChange={(v) => setData({ ...data, cta: v })} />
+        <h3 className="admin-card-title">Teks Footer & Kontak</h3>
+        <div className="admin-form-grid">
+          <FormField label="CTA Text" value={data.cta || ''} onChange={(v) => setData({ ...data, cta: v })} />
+          <FormField
+            label="Contact Email (Mailto Fallback)"
+            type="email"
+            value={data.contactEmail || ''}
+            onChange={(v) => setData({ ...data, contactEmail: v })}
+            placeholder="you@example.com"
+            hint="Email tujuan untuk form kontak Let's Talk / Start a project."
+          />
+        </div>
         <FormField label="Tagline" type="textarea" value={data.tagline || ''} onChange={(v) => setData({ ...data, tagline: v })} rows={2} />
       </div>
 
@@ -66,7 +76,7 @@ export default function FooterPage() {
                   type="text"
                   value={item.href || ''}
                   onChange={(e) => onChange({ ...item, href: e.target.value })}
-                  placeholder="URL / #section"
+                  placeholder="URL / #section / mailto:..."
                 />
               </div>
             )}

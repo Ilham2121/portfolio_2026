@@ -2,9 +2,27 @@
   "meta": {
     "eyebrow": "Career Path",
     "heading": "Work Experience",
-    "subheading": "Proven track record of architecting intelligent products and scalable software systems."
+    "subheading": "Hands-on internships and teaching spanning machine learning, data science, and full-stack development."
   },
   "items": [
+    {
+      "startDate": "2026-12-08",
+      "endDate": "",
+      "isCurrent": true,
+      "period": "Dec 2026 — Present",
+      "role": "Data Scientist (Project-Based Internship)",
+      "company": "Home Credit Indonesia × Rakamin Academy",
+      "type": "Virtual Internship",
+      "location": "Remote",
+      "description": "Currently enrolled in the virtual Project-Based Internship program organized by Home Credit Indonesia and Rakamin Academy, working through applied data science and business analytics case studies.",
+      "achievements": [],
+      "skills": [
+        "Python",
+        "Data Analysis",
+        "Machine Learning"
+      ],
+      "id": "exp-1796657564156"
+    },
     {
       "id": "exp-1",
       "startDate": "2025-04-14",
@@ -15,20 +33,20 @@
       "company": "Pengadilan Negeri Bale Bandung",
       "type": "Internship",
       "location": "On-site",
-      "description": "Built an AI-assisted judicial decision-support system that helps identify similar legal precedents from 5,000+ case records using Case-Based Reasoning and Knowledge Graph technology.",
+      "description": "Engineered a live AI-assisted judicial decision-support web tool that helps court personnel locate relevant legal precedents across 5,000+ historical rulings.",
       "achievements": [
-        "Developed a Case-Based Reasoning recommendation engine using 5,000+ legal case records to retrieve similar precedents in under one second.",
-        "Designed a Legal Knowledge Graph with Neo4j to model relationships between judges, prosecutors, legal articles, and court decisions, enabling explainable recommendations.",
-        "Integrated the recommendation engine and Knowledge Graph into a Flask-based web application, turning the analytical system into a practical decision-support tool."
+        "Built a Case-Based Reasoning retrieval engine over 5,000+ legal case records, returning similar precedents in under one second.",
+        "Modeled relationships among judges, prosecutors, legal articles, and verdicts in a Neo4j Knowledge Graph to make recommendations transparent and explainable.",
+        "Shipped the full analytical pipeline inside a production Flask web application deployed on the court's official domain."
       ],
       "skills": [
         "Python",
         "Flask",
         "Neo4j",
-        "Case Based Reasoning",
+        "Case-Based Reasoning",
         "Knowledge Graph",
         "Data Analysis",
-        "Data Modelling"
+        "Data Modeling"
       ]
     },
     {
@@ -37,21 +55,21 @@
       "endDate": "2025-07-11",
       "isCurrent": false,
       "period": "Feb 2025 — Jul 2025",
-      "role": "FullStack Developer",
+      "role": "Full-Stack Developer Intern",
       "company": "Bandung Robotic School",
-      "type": "Internship / Practical Work",
+      "type": "Internship",
       "location": "Hybrid",
-      "description": "Designed and developed an internal Attendance & Operational Management System for a real institutional client, covering attendance tracking and daily operational workflows.",
+      "description": "Owned the end-to-end delivery of an internal web application to centralize instructor attendance tracking and class scheduling.",
       "achievements": [
-        "Designed and developed an Attendance & Operational Management System using Laravel 10 to support attendance tracking and operational workflows.",
-        "Managed the development lifecycle independently, including database design, backend logic, application development, and deployment.",
-        "Developed the system for a real institutional environment, translating operational requirements into a functional web application."
+        "Built an Attendance & Instructor Scheduling System with Laravel 10 and MySQL tailored to daily operational workflows.",
+        "Managed the complete software lifecycle independently—from requirements gathering and relational database design to backend logic, Blade UI, and deployment.",
+        "Replaced manual administrative tracking with a unified web portal built for real institutional use."
       ],
       "skills": [
         "Laravel",
         "PHP",
         "MySQL",
-        "Fullstack Development",
+        "Full-Stack Development",
         "Database Design",
         "Deployment"
       ]
@@ -62,19 +80,20 @@
       "endDate": "2025-02-07",
       "isCurrent": false,
       "period": "Nov 2022 — Feb 2025",
-      "role": "Instructor / Robotics & Programming Tutor",
+      "role": "Robotics & Programming Instructor",
       "company": "Bandung Robotic School",
-      "type": "Part time",
+      "type": "Part-Time",
       "location": "On-site",
-      "description": "Designing progressive STEM curriculums, mentoring K-12 students in hardware-software integration, and cultivating computational thinking through hands-on robotics engineering.",
+      "description": "Delivered structured STEM instruction and hands-on mentorship to K–12 students, bridging hardware assembly, embedded programming, and computational thinking.",
       "achievements": [
-        "Guided primary students in mechanical assembly, introduced Scratch Arduino to middle schoolers, and mentored high schoolers in advanced Arduino development"
+        "Taught progressive age-tailored curricula spanning mechanical assembly for elementary students, Scratch & Arduino fundamentals for middle schoolers, and advanced Arduino programming for high schoolers.",
+        "Translated technical engineering concepts into clear, project-based lessons while coaching students through debugging and iterative problem-solving."
       ],
       "skills": [
-        "Teaching",
-        "Mentoring",
         "Technical Communication",
-        "Programming"
+        "Mentoring",
+        "Curriculum Delivery",
+        "Arduino & Programming"
       ]
     }
   ]

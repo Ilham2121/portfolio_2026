@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { apiGet, apiPut } from '../hooks/useAdminApi';
-import { useAdminToast } from '../AdminApp';
+import { useAdminToast } from '../hooks/useAdminToast';
 import { ABOUT } from '../../data/content';
 import FormField from '../components/FormField';
 

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { apiGet, apiPut } from '../hooks/useAdminApi';
-import { useAdminToast } from '../AdminApp';
+import { useAdminToast } from '../hooks/useAdminToast';
 import { HERO } from '../../data/content';
 import FormField from '../components/FormField';
 import ImageUploader from '../components/ImageUploader';
@@ -33,7 +33,7 @@ export default function HeroPage() {
     <div className="admin-page">
       <div className="admin-page-header">
         <h2>Edit Hero Section</h2>
-        <button className="admin-btn primary" onClick={handleSave} disabled={saving}>
+        <button type="button" className="admin-btn primary" onClick={handleSave} disabled={saving}>
           {saving ? 'Menyimpan...' : 'Simpan Perubahan'}
         </button>
       </div>
@@ -68,10 +68,10 @@ export default function HeroPage() {
             placeholder="AI & Software Engineer"
           />
           <FormField
-            label="Rating text"
-            value={data.rating || ''}
-            onChange={(v) => setData({ ...data, rating: v })}
-            placeholder="200+ projects shipped"
+            label="Availability Badge"
+            value={data.availability ?? HERO.availability}
+            onChange={(v) => setData({ ...data, availability: v })}
+            placeholder="Available for opportunities"
           />
         </div>
 

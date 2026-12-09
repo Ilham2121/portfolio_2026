@@ -15,7 +15,7 @@ const TITLE_MAP = {
   '/admin/footer': 'Footer',
 };
 
-export default function AdminHeader() {
+export default function AdminHeader({ onOpenMobileNav }) {
   const navigate = useNavigate();
   const location = useLocation();
   const title = TITLE_MAP[location.pathname] || 'Admin';
@@ -28,11 +28,19 @@ export default function AdminHeader() {
   return (
     <header className="admin-header">
       <div className="admin-header-left">
+        <button
+          type="button"
+          className="admin-btn outline small admin-mobile-menu-btn"
+          onClick={onOpenMobileNav}
+          aria-label="Buka menu navigasi"
+        >
+          ☰
+        </button>
         <h1 className="admin-header-title">{title}</h1>
       </div>
       <div className="admin-header-right">
         <span className="admin-header-role">Administrator</span>
-        <button className="admin-btn outline small" onClick={handleLogout}>
+        <button type="button" className="admin-btn outline small" onClick={handleLogout}>
           Keluar
         </button>
       </div>

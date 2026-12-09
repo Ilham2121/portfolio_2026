@@ -1,17 +1,16 @@
 {
-  "eyebrow": "AI & Software Engineer",
+  "eyebrow": "AI, Data & Software Engineer",
   "lines": [
-    "Turning Ideas into",
-    "real products",
-    "with clean code",
-    "and AI"
+    "Turning data and",
+    "AI models into",
+    "shipped software",
+    "products."
   ],
-  "subtext": "Hello, I'm Ilham — an AI & Software Engineer crafting intelligent systems, \nrobust products, and scalable digital experiences.",
-  "rating": "200+ projects shipped",
-  "ratingCount": 5,
+  "subtext": "I'm Ilham, a Cum Laude Informatics graduate building end-to-end across machine learning, data analytics, and full-stack web apps.",
+  "availability": "Open to AI, Data & Software roles · ",
   "cta": {
-    "primary": "Let's Talk",
-    "secondary": "View Work"
+    "primary": "Get in Touch",
+    "secondary": "View Projects"
   },
   "status": {
     "left": "",
@@ -19,7 +18,7 @@
     "right": ""
   },
   "images": {
-    "base": "/images/base.png",
-    "reveal": "/images/reveal.png"
+    "base": "/images/base.webp",
+    "reveal": "/images/reveal.webp"
   }
 }
